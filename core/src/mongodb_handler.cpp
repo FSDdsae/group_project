@@ -1,4 +1,5 @@
 #include "../include/mongodb_handler.h"
+#include "../include/key_utils.h"
 #include <bsoncxx/builder/basic/document.hpp>
 #include <bsoncxx/builder/basic/array.hpp>
 #include <bsoncxx/builder/basic/kvp.hpp>
@@ -9,125 +10,12 @@
 using bsoncxx::builder::basic::make_document;
 using bsoncxx::builder::basic::kvp;
 
-// NLOHMANN_JSON_SERIALIZE_ENUM(GrantTypes, {
-//     {GrantTypes::authorizationCode, "authorization_code"},
-//     {GrantTypes::refreshToken, "refresh_token"},
-//     {GrantTypes::deviceCode, "urn:ietf:params:oauth:grant-type:device_code"},
-//     {GrantTypes::tokenExchange, "urn:ietf:params:oauth:grant-type:token-exchange"}
-// })
-
-// NLOHMANN_JSON_SERIALIZE_ENUM(ClientType, {
-//     {ClientType::confidential, "confidential"},
-//     {ClientType::Public, "Public"},
-//     {ClientType::cimd, "cimd"}
-// })
-
-// NLOHMANN_JSON_SERIALIZE_ENUM(ResponseTypes, {
-//     {ResponseTypes::code, "code"}
-// })
-
-// NLOHMANN_JSON_SERIALIZE_ENUM(TokenEndpointAuthMethod, {
-//     {TokenEndpointAuthMethod::client_secret_post, "client_secret_post"},
-//     {TokenEndpointAuthMethod::none, "none"}
-// })
-
-
 MongoDBHandler::MongoDBHandler(std::string mongoDBUri, std::string databaseName, std::string collectionName) {
     uri = mongocxx::uri(mongoDBUri);
     client = mongocxx::client(uri);
     db = client[databaseName];
     coll = db[collectionName];
 }
-
-namespace {
-    std::string to_string_client_type(const ClientType& clientType) {
-        switch (clientType)
-        {
-        case ClientType::confidential: return "confidential";
-        case ClientType::Public: return "public";
-        case ClientType::cimd: return "cimd";
-        default: return "";
-        }
-    }
-
-    std::string to_string_grant_type(const GrantTypes& grantType) {
-        switch (grantType)
-        {
-        case GrantTypes::authorizationCode: return "authorization_code";
-        case GrantTypes::deviceCode: return "device_code";
-        case GrantTypes::refreshToken: return "refresh_token";
-        case GrantTypes::tokenExchange: return "token_exchange";
-        default: return "";
-        }
-    }
-
-    std::string to_string_response_type(const ResponseTypes& responseType) {
-        switch (responseType)
-        {
-        case ResponseTypes::code: return "сode";
-        default: return "";
-        }
-    }
-
-    std::string to_string_token_endpoint_auth_method(const TokenEndpointAuthMethod& token) {
-        switch (token)
-        {
-        case TokenEndpointAuthMethod::client_secret_post: return "client_secret_post";
-        case TokenEndpointAuthMethod::none: return "none";
-        default: return "";
-        }
-    }
-
-    // convert to datetime
-    bsoncxx::types::b_date to_bdate(std::chrono::system_clock::time_point tp) {
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    tp.time_since_epoch()).count();
-        return bsoncxx::types::b_date{std::chrono::milliseconds{ms}};
-    }
-
-    ClientType parse_client_type(const std::string& s) {
-        if (s == "confidential") return ClientType::confidential;
-        if (s == "public")       return ClientType::Public;
-        return ClientType::Public;
-    }
-
-    GrantTypes parse_grant_type(const std::string& s) {
-        if (s == "authorization_code") return GrantTypes::authorizationCode;
-        if (s == "refresh_token")      return GrantTypes::refreshToken;
-        if (s == "urn:ietf:params:oauth:grant-type:device_code")
-            return GrantTypes::deviceCode;
-        if (s == "urn:ietf:params:oauth:grant-type:token-exchange")
-            return GrantTypes::tokenExchange;
-        return GrantTypes::authorizationCode;
-    }
-
-    ResponseTypes parse_response_type(const std::string& s) {
-        if (s == "code" || s == "Code") return ResponseTypes::code;
-        return ResponseTypes::code;
-    }
-
-    TokenEndpointAuthMethod parse_auth_method(const std::string& s) {
-        if (s == "client_secret_post")
-            return TokenEndpointAuthMethod::client_secret_post;
-        return TokenEndpointAuthMethod::none;
-    }
-
-    std::chrono::system_clock::time_point from_bdate(const bsoncxx::types::b_date& d) {
-        return std::chrono::system_clock::time_point{
-            std::chrono::milliseconds{d.to_int64()}
-        };
-    }
-}
-
-// std::string MongoDBHandler::getMongoDBUri() {
-//     return bsoncxx::to_string(uri);
-// }
-// mongocxx::database MongoDBHandler::getDatabaseName(std::string databaseName) {
-
-// }
-// mongocxx::client MongoDBHandler::getClient(std::string collectionName) {
-
-// }
 
 // add client to DB
 bool MongoDBHandler::AddClientToDB (const Client &client) {
@@ -211,84 +99,8 @@ bool MongoDBHandler::AddClientToDB (const Client &client) {
     return true;
 }
 
-// find client by id AI
-// std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
-//     using bsoncxx::builder::basic::kvp;
-//     using bsoncxx::builder::basic::make_document;
-
-//     mongocxx::collection collection = db[collectionName];
-
-//     auto filter = make_document(kvp("client_id", client_id));
-//     auto doc = collection.find_one(filter.view());
-//     if (!doc) return nullptr;
-
-//     auto c = std::make_unique<Client>();
-//     auto v = doc->view();
-
-//     c->client_id   = std::string(v["client_id"].get_string().value);
-//     c->client_name = std::string(v["client_name"].get_string().value);
-//     c->client_type = parse_client_type(std::string(v["client_type"].get_string().value));
-
-//     if (v["client_secret_hash"] &&
-//         v["client_secret_hash"].type() != bsoncxx::type::k_null) {
-//         c->client_secret_hash = std::string(v["client_secret_hash"].get_string().value);
-//     }
-
-//     if (v["description"] &&
-//         v["description"].type() != bsoncxx::type::k_null) {
-//         c->description = std::string(v["description"].get_string().value);
-//     }
-
-//     for (const auto& x : v["redirect_uris"].get_array().value)
-//         c->redirect_uris.emplace_back(x.get_string().value);
-
-//     for (const auto& x : v["grant_types"].get_array().value)
-//         c->grant_types.push_back(parse_grant_type(std::string(x.get_string().value)));
-
-//     for (const auto& x : v["response_types"].get_array().value)
-//         c->response_types.push_back(parse_response_type(std::string(x.get_string().value)));
-
-//     for (const auto& x : v["allowed_scopes"].get_array().value)
-//         c->allowed_scopes.emplace_back(x.get_string().value);
-
-//     c->token_endpoint_auth_method = parse_auth_method(
-//         std::string(v["token_endpoint_auth_method"].get_string().value));
-
-//     c->active     = v["active"].get_bool().value;
-//     c->created_at = from_bdate(v["created_at"].get_date());
-//     c->updated_at = from_bdate(v["updated_at"].get_date());
-
-//     return c;
-// }
-
 // find client by id
 std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
-    // auto result = coll.find_one(make_document(kvp("_id", client_id)));
-    // if (result) {
-    //     nlohmann::json resultJSON = bsoncxx::to_json(*result);
-    //     std::unique_ptr<Client> client = std::make_unique<Client>();
-    //     client->client_id = resultJSON["_id"];
-    //     client->client_name = resultJSON["client_name"];
-    //     client->client_type = resultJSON["client_type"];
-
-    //     if (resultJSON.contains("client_secret_hash") && !resultJSON["client_secret_hash"].is_null()) {
-    //         client->client_secret_hash = resultJSON["client_secret_hash"].get<std::string>();
-    //     }
-
-    //     if (resultJSON.contains("description") && !resultJSON["description"].is_null()) {
-    //         client->description = resultJSON["description"].get<std::string>();
-    //     }
-
-    //     client->redirect_uris = resultJSON["redirect_uris"].get<std::vector<std::string>>();
-    //     client->grant_types = resultJSON["grant_types"].get<std::vector<GrantTypes>>();
-    //     client->response_types = resultJSON["response_types"].get<std::vector<ResponseTypes>>();
-    //     client->allowed_scopes = resultJSON["allowed_scopes"].get<std::vector<std::string>>();
-    //     client->token_endpoint_auth_method = resultJSON["token_endpoint_auth_method"];
-    //     client->active = resultJSON["active"];
-    //     client->created_at = resultJSON["created_at"].get<std::chrono::system_clock::time_point>;
-    //     client->updated_at = resultJSON["updated_at"].get<std::chrono::system_clock::time_point>;
-    // }
-
     auto result = coll.find_one(make_document(kvp("client_id", client_id)));
     if (!result) return nullptr;
 
@@ -330,3 +142,47 @@ std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
     return client;
 }
 
+// get key
+Key MongoDBHandler::GetActiveSigningKey() {
+    auto result = coll.find_one(make_document(kvp("is_active", true)));
+
+    if (result) {
+        auto view = result->view();
+        Key key;
+        key.kid = std::string(view["kid"].get_string().value);
+        key.algorithm = parse_algorithm(std::string(view["algorithm"].get_string().value));
+        key.private_key = std::string(view["private_key"].get_string().value);
+        key.public_key = std::string(view["public_key"].get_string().value);
+        key.is_active = view["is_active"].get_bool().value;
+        key.created_at = from_bdate(view["created_at"].get_date());
+
+        if (view["deactivated_at"] && view["deactivated_at"].type() != bsoncxx::type::k_null) {
+            key.deactivated_at = from_bdate(view["deactivated_at"].get_date());
+        }
+        
+        return key;
+    } 
+
+    auto kp = generate_rsa_keypair();
+    Key key;
+    key.kid = generate_kid();
+    key.algorithm = Algorithm::RS256;
+    key.private_key = kp.private_pem;
+    key.public_key = kp.public_pem;
+    key.is_active = true;
+    key.created_at = std::chrono::system_clock::now();
+    key.deactivated_at = std::nullopt;
+
+    // save key to bd
+    auto builder = bsoncxx::builder::basic::document{};
+    builder.append(kvp("kid", key.kid));
+    builder.append(kvp("algorithm", to_string_algorithm(key.algorithm)));
+    builder.append(kvp("private_key", key.private_key));
+    builder.append(kvp("public_key", key.public_key));
+    builder.append(kvp("is_active", key.is_active));
+    builder.append(kvp("created_at", to_bdate(key.created_at)));
+    builder.append(kvp("deactivated_at", bsoncxx::types::b_null{}));
+
+    coll.insert_one(builder.extract().view());
+    return key;
+}

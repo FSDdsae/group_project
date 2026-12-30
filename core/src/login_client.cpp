@@ -3,24 +3,18 @@
 
 std::string wrongSymbols = "$%^";
 
-std::unique_ptr<Client> loginClient(std::string client_id) {
-    if (client_id.empty()) { // empty check
+std::unique_ptr<Client> loginClient(std::string& client_id) {
+    // empty check
+    if (client_id.empty()) {
         return nullptr;
     }
 
-    if (!wrongSymbols.empty()) { // wrong symbols check
-        for (size_t i = 0; i < client_id.length(); i++)
-        {
-            for (size_t j = 0; j < wrongSymbols.length(); j++)
-            {
-                if (client_id[i] == wrongSymbols[j]) {
-                    return nullptr;
-                }
-            }
-        }        
+    // wrong symbols check
+    for (unsigned char c : client_id) {
+        if (!(std::isalnum(c) || c == '-' || c == '_')) return nullptr;
     }
 
-    // future bd request
+    // bd request
     MongoDBHandler mongoDBClients("mongodb://localhost:27017", "main", "clients");
     auto client = mongoDBClients.FindClientById(client_id); 
 

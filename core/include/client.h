@@ -1,13 +1,9 @@
 #pragma once
-#ifndef _CLIENT_H_
-#define _CLIENT_H_
-
-
 #include <string>
 #include <vector>
 #include <optional>
 #include <chrono>
-// #include <nlohmann/json.hpp>
+#include <bsoncxx/types.hpp>
 
 
 enum class ClientType {
@@ -15,11 +11,6 @@ enum class ClientType {
     Public,
     cimd
 };
-// NLOHMANN_JSON_SERIALIZE_ENUM(ClientType, {
-//     {ClientType::confidential, "confidential"},
-//     {ClientType::Public, "Public"},
-//     {ClientType::cimd, "cimd"}
-// })
 
 enum class GrantTypes {
     authorizationCode,
@@ -27,28 +18,15 @@ enum class GrantTypes {
     deviceCode, 
     tokenExchange
 };
-// NLOHMANN_JSON_SERIALIZE_ENUM(GrantTypes, {
-//     {GrantTypes::authorizationCode, "authorization_code"},
-//     {GrantTypes::refreshToken, "refresh_token"},
-//     {GrantTypes::deviceCode, "urn:ietf:params:oauth:grant-type:device_code"},
-//     {GrantTypes::tokenExchange, "urn:ietf:params:oauth:grant-type:token-exchange"}
-// })
 
 enum class ResponseTypes {
     code
 };
-// NLOHMANN_JSON_SERIALIZE_ENUM(ResponseTypes, {
-//     {ResponseTypes::code, "code"}
-// })
 
 enum class TokenEndpointAuthMethod {
     client_secret_post,
     none
 };
-// NLOHMANN_JSON_SERIALIZE_ENUM(TokenEndpointAuthMethod, {
-//     {TokenEndpointAuthMethod::client_secret_post, "client_secret_post"},
-//     {TokenEndpointAuthMethod::none, "none"}
-// })
 
 std::string grantTypesToString(const GrantTypes grantType);
 
@@ -68,24 +46,23 @@ struct Client {
     std::chrono::system_clock::time_point updated_at{};
 };
 
-// Client* login_client(std::string client_id) {
-    
-   
+std::string to_string_client_type(const ClientType& clientType);
 
-//     std::vector<char> deny_symbols;
-//     for (size_t i = 0; i < client_id.length(); i++)
-//     {
-//         for (size_t j = 0; j < deny_symbols.size(); j++)
-//         {
-//             if (client_id[i] == deny_symbols[j]) {
-//                 return nullptr;
-//             }
-//         }
-//     }
+std::string to_string_grant_type(const GrantTypes& grantType);
 
-    
-   
-    
-// }
+std::string to_string_response_type(const ResponseTypes& responseType);
 
-#endif // !_CLIENT_H_
+std::string to_string_token_endpoint_auth_method(const TokenEndpointAuthMethod& token);
+
+bsoncxx::types::b_date to_bdate(std::chrono::system_clock::time_point tp);
+
+ClientType parse_client_type(const std::string& s);
+
+GrantTypes parse_grant_type(const std::string& s);
+
+ResponseTypes parse_response_type(const std::string& s);
+
+TokenEndpointAuthMethod parse_auth_method(const std::string& s);
+
+std::chrono::system_clock::time_point from_bdate(const bsoncxx::types::b_date& d);
+

@@ -4,4 +4,4 @@
 #include <string>
 #include <memory>
 
-std::unique_ptr<Client> resolveClient(std::string url);
+std::unique_ptr<Client> resolveClient(std::string& url);

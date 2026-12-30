@@ -8,15 +8,25 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(ada CONFIG REQUIRED)
 find_package(mongocxx REQUIRED)
 find_package(bsoncxx REQUIRED)
+find_package(CURL REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(OpenSSL REQUIRED)
 
 add_executable(auth_server
-    main.cpp
-    src/cimd_client.cpp
-    src/login_client.cpp
-    src/mongodb_handler.cpp
-    src/resolve_client.cpp
-    src/url_utils.cpp
+main.cpp
+src/client.cpp
+src/cimd_client.cpp
+src/login_client.cpp
+src/mongodb_handler.cpp
+src/resolve_client.cpp
+src/http_handler.cpp
+src/key.cpp
+src/key_utils.cpp
+src/user.cpp
 )
+
+target_compile_definitions(auth_server PRIVATE NOMINMAX)
+# target_compile_options(auth_server PRIVATE /FS)
 
 target_include_directories(auth_server PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -26,4 +36,7 @@ target_link_libraries(auth_server PRIVATE
     ada::ada
     mongo::mongocxx_shared
     mongo::bsoncxx_shared
+    CURL::libcurl
+    nlohmann_json::nlohmann_json
+    OpenSSL::Crypto
 )

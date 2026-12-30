@@ -1,6 +1,0 @@
-D:\group_project\second\core\main.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\main.obj
-D:\group_project\second\core\src\cimd_client.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\cimd_client.obj
-D:\group_project\second\core\src\login_client.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\login_client.obj
-D:\group_project\second\core\src\mongodb_handler.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\mongodb_handler.obj
-D:\group_project\second\core\src\resolve_client.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\resolve_client.obj
-D:\group_project\second\core\src\url_utils.cpp;D:\group_project\second\core\build\auth_server.dir\Debug\url_utils.obj
