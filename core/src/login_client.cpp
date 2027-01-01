@@ -15,7 +15,7 @@ std::unique_ptr<Client> loginClient(std::string& client_id) {
     }
 
     // bd request
-    MongoDBHandler mongoDBClients("mongodb://localhost:27017", "main", "clients");
+    MongoDBHandler mongoDBClients("mongodb://localhost:27017", "main");
     auto client = mongoDBClients.FindClientById(client_id); 
 
     // check is client exist

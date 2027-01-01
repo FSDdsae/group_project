@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{36DFA9F2-174E-38A6-A90B-61F3EDD9A437}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ALL_BUILD</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\group_project\second\core\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/group_project/second/core/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/group_project/second/core -BD:/group_project/second/core/build --check-stamp-file D:/group_project/second/core/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\00-mongo-platform-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\scripts\buildsystems\vcpkg.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeCXXCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeRCCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\group_project\second\core\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/group_project/second/core/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/group_project/second/core -BD:/group_project/second/core/build --check-stamp-file D:/group_project/second/core/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\00-mongo-platform-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\scripts\buildsystems\vcpkg.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeCXXCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeRCCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\group_project\second\core\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/group_project/second/core/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/group_project/second/core -BD:/group_project/second/core/build --check-stamp-file D:/group_project/second/core/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\00-mongo-platform-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\scripts\buildsystems\vcpkg.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeCXXCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeRCCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\group_project\second\core\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/group_project/second/core/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SD:/group_project/second/core -BD:/group_project/second/core/build --check-stamp-file D:/group_project/second/core/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\ada\ada_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\00-mongo-platform-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bson-2.5.9\bson_shared-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\bsoncxx\bsoncxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\CURLTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\curl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\jwt-cpp\jwt-cpp-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongoc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongoc-2.5.9\mongocConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxxConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\mongocxx\mongocxx_targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfig.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonConfigVersion.cmake;C:\tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_jsonTargets.cmake;C:\tools\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config-version.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-config.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-debug.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets-release.cmake;C:\tools\vcpkg\installed\x64-windows\share\utf8proc\utf8proc-targets.cmake;C:\tools\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\tools\vcpkg\scripts\buildsystems\vcpkg.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeCXXCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeRCCompiler.cmake;D:\group_project\second\core\build\CMakeFiles\4.5.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\group_project\second\core\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\group_project\second\core\build\ZERO_CHECK.vcxproj">
+      <Project>{957C6AC2-22A6-33BB-AA2B-1853A0661F0A}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\group_project\second\core\build\auth_server.vcxproj">
+      <Project>{338712FB-E9DB-3DC8-B728-511856FF1FCC}</Project>
+      <Name>auth_server</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

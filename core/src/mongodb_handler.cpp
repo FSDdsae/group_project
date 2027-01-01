@@ -10,16 +10,16 @@
 using bsoncxx::builder::basic::make_document;
 using bsoncxx::builder::basic::kvp;
 
-MongoDBHandler::MongoDBHandler(std::string mongoDBUri, std::string databaseName, std::string collectionName) {
+MongoDBHandler::MongoDBHandler(std::string mongoDBUri, std::string databaseName) {
     uri = mongocxx::uri(mongoDBUri);
     client = mongocxx::client(uri);
     db = client[databaseName];
-    coll = db[collectionName];
 }
 
 // add client to DB
 bool MongoDBHandler::AddClientToDB (const Client &client) {
     //using bsoncxx::builder::basic::kvp;
+    auto coll = db["clients"];
 
     auto builder = bsoncxx::builder::basic::document{};
 
@@ -101,6 +101,7 @@ bool MongoDBHandler::AddClientToDB (const Client &client) {
 
 // find client by id
 std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
+    auto coll = db["clients"];
     auto result = coll.find_one(make_document(kvp("client_id", client_id)));
     if (!result) return nullptr;
 
@@ -144,6 +145,8 @@ std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
 
 // get key
 Key MongoDBHandler::GetActiveSigningKey() {
+    auto coll = db["signing_keys"];
+
     auto result = coll.find_one(make_document(kvp("is_active", true)));
 
     if (result) {
@@ -186,3 +189,62 @@ Key MongoDBHandler::GetActiveSigningKey() {
     coll.insert_one(builder.extract().view());
     return key;
 }
+
+bool MongoDBHandler::AddSession(const ClientSession& s) {
+    auto coll = db["sessions"];
+    auto builder = bsoncxx::builder::basic::document{};
+    builder.append(kvp("token_hash", s.token_hash));
+    builder.append(kvp("client_id", s.client_id));
+    builder.append(kvp("user_id", s.user_id));
+    builder.append(kvp("resource", s.resource));
+
+    bsoncxx::builder::basic::array scope_arr;
+    for (const auto& sc : s.scope) scope_arr.append(sc);
+    builder.append(kvp("scope", scope_arr.extract()));
+
+    builder.append(kvp("created_at", to_bdate(s.created_at)));
+    builder.append(kvp("expires_at", to_bdate(s.expires_at)));
+
+    coll.insert_one(builder.extract().view());
+    return true;
+}
+
+std::optional<ClientSession> MongoDBHandler::FindSessionByTokenHash(const std::string& token_hash) {
+    auto coll = db["sessions"];
+    auto doc = coll.find_one(make_document(kvp("token_hash", token_hash)));
+    if (!doc) return std::nullopt;
+
+    auto v = doc->view();
+    ClientSession s;
+    s.token_hash = std::string(v["token_hash"].get_string().value);
+    s.client_id  = std::string(v["client_id"].get_string().value);
+    s.user_id    = std::string(v["user_id"].get_string().value);
+    s.resource   = std::string(v["resource"].get_string().value);
+
+    for (const auto& x : v["scope"].get_array().value) {
+        s.scope.emplace_back(x.get_string().value);
+    }
+
+    s.created_at = from_bdate(v["created_at"].get_date());
+    s.expires_at = from_bdate(v["expires_at"].get_date());
+    return s;
+}
+
+bool MongoDBHandler::UpdateSessionToken(const std::string& old_hash, const std::string& new_hash, std::chrono::system_clock::time_point new_expires_at) {
+    auto coll = db["sessions"];
+    auto res = coll.update_one(
+        make_document(kvp("token_hash", old_hash)),
+        make_document(kvp("$set", make_document(
+            kvp("token_hash", new_hash),
+            kvp("expires_at", to_bdate(new_expires_at))
+        )))
+    );
+    return res && res->modified_count() > 0;
+}
+
+bool MongoDBHandler::DeleteSession(const std::string& token_hash) {
+    auto coll = db["sessions"];
+    auto res = coll.delete_one(make_document(kvp("token_hash", token_hash)));
+    return res && res->deleted_count() > 0;
+}
+

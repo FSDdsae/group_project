@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
+#include <optional>
 #include "client.h"
+#include "client_session.h"
 #include "key.h"
 #include <mongocxx/client.hpp>
 #include <mongocxx/database.hpp>
@@ -9,16 +11,19 @@
 
 
 class MongoDBHandler {
-        mongocxx::uri uri;
-        mongocxx::client client;
-        mongocxx::database db;
-        mongocxx::collection coll;
-        public:
-        MongoDBHandler(std::string mongoDBUri, std::string databaseName, std::string collectionName);
-        bool AddClientToDB(const Client &client);
-        std::unique_ptr<Client> FindClientById(std::string client_id);
-        Key GetActiveSigningKey();
-        mongocxx::uri getMongoDBUri();
-        mongocxx::database getDatabaseName();
-        mongocxx::client getClient();
-    };
+    mongocxx::uri uri;
+    mongocxx::client client;
+    mongocxx::database db;
+    public:
+    MongoDBHandler(std::string mongoDBUri, std::string databaseName);
+    bool AddClientToDB(const Client &client);
+    std::unique_ptr<Client> FindClientById(std::string client_id);
+    Key GetActiveSigningKey();
+    mongocxx::uri getMongoDBUri();
+    mongocxx::database getDatabaseName();
+    mongocxx::client getClient();
+    bool AddSession(const ClientSession& session);
+    std::optional<ClientSession> FindSessionByTokenHash(const std::string& token_hash);
+    bool UpdateSessionToken(const std::string& old_hash, const std::string& new_hash, std::chrono::system_clock::time_point new_expires_at);
+    bool DeleteSession(const std::string& token_hash);
+};

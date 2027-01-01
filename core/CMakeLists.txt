@@ -11,6 +11,7 @@ find_package(bsoncxx REQUIRED)
 find_package(CURL REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
+find_package(jwt-cpp CONFIG REQUIRED)
 
 add_executable(auth_server
 main.cpp
@@ -23,6 +24,10 @@ src/http_handler.cpp
 src/key.cpp
 src/key_utils.cpp
 src/user.cpp
+src/get_tokens.cpp
+src/device_flow_service.cpp
+src/auth_code_flow.cpp
+src/metadata.cpp
 )
 
 target_compile_definitions(auth_server PRIVATE NOMINMAX)
@@ -39,4 +44,5 @@ target_link_libraries(auth_server PRIVATE
     CURL::libcurl
     nlohmann_json::nlohmann_json
     OpenSSL::Crypto
+    jwt-cpp::jwt-cpp
 )

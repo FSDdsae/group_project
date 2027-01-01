@@ -3,6 +3,7 @@
 #include <openssl/pem.h>
 #include <openssl/rsa.h>
 #include <openssl/rand.h>
+#include <openssl/sha.h>
 #include <string>
 
 struct KeyPairPem {
@@ -12,6 +13,12 @@ struct KeyPairPem {
 
 KeyPairPem generate_rsa_keypair();
 
-static std::string base64url_encode(const unsigned char* data, size_t len);
+std::string base64url_encode(const unsigned char* data, size_t len);
+
+// 32 bits for refresh, 16 for kid
+std::string generate_random_base64url(size_t bytes);
+
+// for token_hash
+std::string sha256_hex(const std::string& input);
 
 std::string generate_kid();

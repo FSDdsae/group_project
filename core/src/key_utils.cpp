@@ -1,4 +1,7 @@
 #include "../include/key_utils.h"
+#include <vector>
+#include <sstream>
+#include <iomanip>
 
 KeyPairPem generate_rsa_keypair() {
     EVP_PKEY_CTX* ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, nullptr);
@@ -30,7 +33,7 @@ KeyPairPem generate_rsa_keypair() {
     return {private_pem, public_pem};
 }
 
-static std::string base64url_encode(const unsigned char* data, size_t len) {
+std::string base64url_encode(const unsigned char* data, size_t len) {
     static const char* tbl =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
     std::string out;
@@ -45,6 +48,22 @@ static std::string base64url_encode(const unsigned char* data, size_t len) {
         if (i + 2 < len) out.push_back(tbl[v & 63]);
     }
     return out;
+}
+
+std::string generate_random_base64url(size_t bytes) {
+    std::vector<unsigned char> buf(bytes);
+    RAND_bytes(buf.data(), static_cast<int>(bytes));
+    return base64url_encode(buf.data(), bytes);
+}
+
+std::string sha256_hex(const std::string& input) {
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256(reinterpret_cast<const unsigned char*>(input.data()), input.size(), hash);
+    std::ostringstream oss;
+    for (unsigned char c : hash) {
+        oss << std::hex << std::setw(2) << std::setfill('0') << (int)c;
+    }
+    return oss.str();
 }
 
 std::string generate_kid() {
