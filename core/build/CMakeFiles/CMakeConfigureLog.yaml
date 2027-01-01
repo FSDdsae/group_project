@@ -5525,3 +5525,308 @@ events:
         - "C:/Program Files (x86)/auth_server"
       CMAKE_FIND_ROOT_PATH: "C:/tools/vcpkg/installed/x64-windows/debug;C:/tools/vcpkg/installed/x64-windows"
 ...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "C:/tools/vcpkg/scripts/buildsystems/vcpkg.cmake:957 (_find_package)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)"
+      - "C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)"
+      - "C:/tools/vcpkg/installed/x64-windows/share/httplib/httplibConfig.cmake:75 (find_dependency)"
+      - "C:/tools/vcpkg/scripts/buildsystems/vcpkg.cmake:957 (_find_package)"
+      - "CMakeLists.txt:15 (find_package)"
+    name: "unofficial-brotli"
+    components:
+      -
+        name: "common"
+        required: true
+        found: false
+      -
+        name: "encoder"
+        required: true
+        found: false
+      -
+        name: "decoder"
+        required: true
+        found: false
+    configs:
+      -
+        filename: "unofficial-brotli.cps"
+        kind: "cps"
+      -
+        filename: "unofficial-brotliConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "unofficial-brotli-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "unofficial-brotli"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/unofficial-brotliConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/unofficial-brotli-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/lib/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/share/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/unofficial-brotliConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/unofficial-brotli-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/lib/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/share/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/unofficial-brotliConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/unofficial-brotli-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/lib/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/share/cps/unofficial-brotli.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli/unofficial-brotliConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli/unofficial-brotli-config.cmake"
+      mode: "config"
+      version: ""
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "C:/tools/vcpkg/installed/x64-windows/debug"
+        - "C:/tools/vcpkg/installed/x64-windows"
+      ENV{PATH}:
+        - "C:\\Program Files\\Oculus\\Support\\oculus-runtime"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\"
+        - "C:\\Program Files\\Go\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\gnuplot\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Python\\Python313\\"
+        - "C:\\OSPanel\\bin"
+        - "C:\\Users\\gonch\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\gonch\\AppData\\Roaming\\npm"
+        - "C:\\Windows\\System32"
+        - "C:\\Program Files (x86)\\Nmap"
+        - "C:\\msys64\\mingw64\\bin"
+        - "C:\\Users\\gonch\\go\\bin"
+        - "C:\\tools\\vscode"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\tools\\vcpkg"
+        - "C:\\Users\\gonch\\.dotnet\\tools"
+        - "C:\\Users\\gonch\\.lmstudio\\bin"
+        - "c:\\Users\\gonch\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/auth_server"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/auth_server"
+      CMAKE_FIND_ROOT_PATH: "C:/tools/vcpkg/installed/x64-windows/debug;C:/tools/vcpkg/installed/x64-windows"
+      CMAKE_MODULE_PATH:
+        - "C:/tools/vcpkg/installed/x64-windows/share/httplib"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "C:/tools/vcpkg/scripts/buildsystems/vcpkg.cmake:957 (_find_package)"
+      - "CMakeLists.txt:15 (find_package)"
+    name: "httplib"
+    configs:
+      -
+        filename: "httplib.cps"
+        kind: "cps"
+      -
+        filename: "httplibConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "httplib-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "httplib"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/httplibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/httplib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/lib/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/share/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/httplibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/httplib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/lib/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/debug/share/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/httplibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/httplib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/lib/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "C:/tools/vcpkg/installed/x64-windows/share/cps/httplib.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "C:/tools/vcpkg/installed/x64-windows/share/httplib/httplibConfig.cmake"
+      mode: "config"
+      version: "0.67.0"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "C:/tools/vcpkg/installed/x64-windows/debug"
+        - "C:/tools/vcpkg/installed/x64-windows"
+      ENV{PATH}:
+        - "C:\\Program Files\\Oculus\\Support\\oculus-runtime"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\170\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\"
+        - "C:\\Program Files\\Go\\bin"
+        - "C:\\Program Files\\Docker\\Docker\\resources\\bin"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\gnuplot\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Python\\Python313\\"
+        - "C:\\OSPanel\\bin"
+        - "C:\\Users\\gonch\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\gonch\\AppData\\Roaming\\npm"
+        - "C:\\Windows\\System32"
+        - "C:\\Program Files (x86)\\Nmap"
+        - "C:\\msys64\\mingw64\\bin"
+        - "C:\\Users\\gonch\\go\\bin"
+        - "C:\\tools\\vscode"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+        - "C:\\tools\\vcpkg"
+        - "C:\\Users\\gonch\\.dotnet\\tools"
+        - "C:\\Users\\gonch\\.lmstudio\\bin"
+        - "c:\\Users\\gonch\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+        - "C:\\Users\\gonch\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/auth_server"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/auth_server"
+      CMAKE_FIND_ROOT_PATH: "C:/tools/vcpkg/installed/x64-windows/debug;C:/tools/vcpkg/installed/x64-windows"
+...

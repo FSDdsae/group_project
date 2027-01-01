@@ -9,7 +9,7 @@ enum class Idp {
 };
 
 std::string to_string_idp(const Idp& idp);
-std::optional<Idp> parse_idp(const std::string& s);
+Idp parse_idp(const std::string& s);
 
 enum class SystemRole {
     user,
@@ -17,7 +17,7 @@ enum class SystemRole {
 };
 
 std::string to_string_system_role(const SystemRole& systemRole);
-std::optional<SystemRole> parse_system_role(const std::string& s);
+SystemRole parse_system_role(const std::string& s);
 
 struct User
 {

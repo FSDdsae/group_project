@@ -18,14 +18,14 @@ std::string to_string_system_role(const SystemRole& systemRole) {
     }
 }
 
-std::optional<SystemRole> parse_system_role(const std::string& s) {
+SystemRole parse_system_role(const std::string& s) {
     if (s == "user") return SystemRole::user;
     if (s == "admin") return SystemRole::admin;
-    return std::nullopt;
+    // return std::nullopt;
 }
 
-std::optional<Idp> parse_idp(const std::string& s) {
+Idp parse_idp(const std::string& s) {
     if (s == "github") return Idp::github;
     if (s == "yandex") return Idp::yandex;
-    return std::nullopt;
+    // return std::nullopt;
 }

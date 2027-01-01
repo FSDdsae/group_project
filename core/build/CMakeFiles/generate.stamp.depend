@@ -56,6 +56,9 @@ C:/tools/vcpkg/installed/x64-windows/share/curl/CURLTargets-debug.cmake
 C:/tools/vcpkg/installed/x64-windows/share/curl/CURLTargets-release.cmake
 C:/tools/vcpkg/installed/x64-windows/share/curl/CURLTargets.cmake
 C:/tools/vcpkg/installed/x64-windows/share/curl/vcpkg-cmake-wrapper.cmake
+C:/tools/vcpkg/installed/x64-windows/share/httplib/httplibConfig.cmake
+C:/tools/vcpkg/installed/x64-windows/share/httplib/httplibConfigVersion.cmake
+C:/tools/vcpkg/installed/x64-windows/share/httplib/httplibTargets.cmake
 C:/tools/vcpkg/installed/x64-windows/share/jwt-cpp/jwt-cpp-config-version.cmake
 C:/tools/vcpkg/installed/x64-windows/share/jwt-cpp/jwt-cpp-config.cmake
 C:/tools/vcpkg/installed/x64-windows/share/jwt-cpp/jwt-cpp-targets.cmake
@@ -73,6 +76,9 @@ C:/tools/vcpkg/installed/x64-windows/share/nlohmann_json/nlohmann_jsonConfig.cma
 C:/tools/vcpkg/installed/x64-windows/share/nlohmann_json/nlohmann_jsonConfigVersion.cmake
 C:/tools/vcpkg/installed/x64-windows/share/nlohmann_json/nlohmann_jsonTargets.cmake
 C:/tools/vcpkg/installed/x64-windows/share/openssl/vcpkg-cmake-wrapper.cmake
+C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli/unofficial-brotli-config-debug.cmake
+C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli/unofficial-brotli-config-release.cmake
+C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli/unofficial-brotli-config.cmake
 C:/tools/vcpkg/installed/x64-windows/share/utf8proc/utf8proc-config-version.cmake
 C:/tools/vcpkg/installed/x64-windows/share/utf8proc/utf8proc-config.cmake
 C:/tools/vcpkg/installed/x64-windows/share/utf8proc/utf8proc-targets-debug.cmake

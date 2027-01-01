@@ -95,7 +95,51 @@ bool MongoDBHandler::AddClientToDB (const Client &client) {
     // updated_at (datetime)
     builder.append(kvp("updated_at", to_bdate(client.updated_at)));
 
-    coll.insert_one(builder.extract().view());
+    try {
+        coll.insert_one(builder.extract().view());
+    } catch (const std::exception& e) {
+        return false;
+    }
+
+    return true;
+}
+
+// add user to DB
+bool MongoDBHandler::AddUserToDB (const User &user) {
+    //using bsoncxx::builder::basic::kvp;
+    auto coll = db["users"];
+
+    auto builder = bsoncxx::builder::basic::document{};
+
+    // user_id (string)
+    builder.append(kvp("user_id", user.user_id));
+
+    // idp_user_id (string)
+    builder.append(kvp("idp_user_id", user.idp_user_id));
+    
+    // idp (enum)
+    builder.append(kvp("idp", to_string_idp(user.idp)));
+
+    builder.append(kvp("display_name", user.display_name));
+    
+    // system_role (enum)
+    builder.append(kvp("system_role", to_string_system_role(user.system_role)));
+
+    // active (bool)
+    builder.append(kvp("active", user.active));
+
+    // created_at (datetime)
+    builder.append(kvp("created_at", to_bdate(user.created_at)));
+
+    // updated_at (datetime)
+    builder.append(kvp("updated_at", to_bdate(user.updated_at)));
+
+    try {
+        coll.insert_one(builder.extract().view());
+    } catch (const std::exception& e) {
+        return false;
+    }
+
     return true;
 }
 
@@ -143,6 +187,27 @@ std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
     return client;
 }
 
+// find user by id
+
+std::unique_ptr<User> MongoDBHandler::FindUserById(std::string user_id) {
+    auto coll = db["users"];
+    auto result = coll.find_one(make_document(kvp("user_id", user_id)));
+    if (!result) return nullptr;
+
+    auto view = result->view();
+    auto user = std::make_unique<User>();
+
+    user->user_id = std::string(view["user_id"].get_string().value);
+    user->display_name = std::string(view["display_name"].get_string().value);
+    user->idp = parse_idp(std::string(view["idp"].get_string().value));
+    user->system_role = parse_system_role(std::string(view["system_role"].get_string().value));
+    user->active = view["active"].get_bool().value;
+    user->created_at = from_bdate(view["created_at"].get_date());
+    user->updated_at = from_bdate(view["updated_at"].get_date());
+
+    return user;
+}
+
 // get key
 Key MongoDBHandler::GetActiveSigningKey() {
     auto coll = db["signing_keys"];
@@ -188,6 +253,28 @@ Key MongoDBHandler::GetActiveSigningKey() {
 
     coll.insert_one(builder.extract().view());
     return key;
+}
+
+// get all keys
+std::vector<Key> MongoDBHandler::GetAllSigningKeys() {
+    auto coll = db["signing_keys"];
+    std::vector<Key> keys;
+
+    auto cursor = coll.find({});
+    for (const auto& doc : cursor) {
+        Key key;
+        key.kid = std::string(doc["kid"].get_string().value);
+        key.algorithm = parse_algorithm(std::string(doc["algorithm"].get_string().value));
+        key.public_key = std::string(doc["public_key"].get_string().value);
+        key.is_active = doc["is_active"].get_bool().value;
+        key.created_at = from_bdate(doc["created_at"].get_date());
+
+        if (doc["deactivated_at"] && doc["deactivated_at"].type() != bsoncxx::type::k_null) {
+            key.deactivated_at = from_bdate(doc["deactivated_at"].get_date());
+        }
+        keys.push_back(std::move(key));
+    }
+    return keys;
 }
 
 bool MongoDBHandler::AddSession(const ClientSession& s) {

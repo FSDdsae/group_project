@@ -4,6 +4,8 @@
 #include <openssl/rsa.h>
 #include <openssl/rand.h>
 #include <openssl/sha.h>
+#include <openssl/bn.h>
+#include <openssl/bio.h>
 #include <string>
 
 struct KeyPairPem {
@@ -22,3 +24,9 @@ std::string generate_random_base64url(size_t bytes);
 std::string sha256_hex(const std::string& input);
 
 std::string generate_kid();
+
+// JWK
+
+static std::string bn_to_base64url(const BIGNUM* bn);
+
+bool public_pem_to_jwk_n_e(const std::string& pem, std::string& n_b64u, std::string& e_b64u);

@@ -3,6 +3,7 @@
 #include <optional>
 #include "client.h"
 #include "client_session.h"
+#include "user.h"
 #include "key.h"
 #include <mongocxx/client.hpp>
 #include <mongocxx/database.hpp>
@@ -17,8 +18,11 @@ class MongoDBHandler {
     public:
     MongoDBHandler(std::string mongoDBUri, std::string databaseName);
     bool AddClientToDB(const Client &client);
+    bool AddUserToDB (const User &user);
     std::unique_ptr<Client> FindClientById(std::string client_id);
+    std::unique_ptr<User> FindUserById(std::string user_id);
     Key GetActiveSigningKey();
+    std::vector<Key> GetAllSigningKeys();
     mongocxx::uri getMongoDBUri();
     mongocxx::database getDatabaseName();
     mongocxx::client getClient();

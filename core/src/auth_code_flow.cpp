@@ -65,8 +65,7 @@ static nlohmann::json to_json_ac(const AuthCode& c) {
 
 static AuthCode from_json_ac(const nlohmann::json& j) {
     AuthCode c;
-    auto idp_opt = parse_idp(j.at("idp").get<std::string>());
-    c.idp = idp_opt ? *idp_opt : Idp::github;
+    c.idp = parse_idp(j.at("idp").get<std::string>());
     c.idp_user_id = j.at("idp_user_id").get<std::string>();
     c.client_id = j.at("client_id").get<std::string>();
     c.redirect_uri = j.at("redirect_uri").get<std::string>();

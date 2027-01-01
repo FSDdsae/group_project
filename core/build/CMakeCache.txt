@@ -289,6 +289,9 @@ bson_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/bson-2.5.9
 //The directory containing a CMake configuration file for bsoncxx.
 bsoncxx_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/bsoncxx
 
+//The directory containing a CMake configuration file for httplib.
+httplib_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/httplib
+
 //The directory containing a CMake configuration file for jwt-cpp.
 jwt-cpp_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/jwt-cpp
 
@@ -300,6 +303,9 @@ mongocxx_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/mongocxx
 
 //The directory containing a CMake configuration file for nlohmann_json.
 nlohmann_json_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/nlohmann_json
+
+//The directory containing a CMake configuration file for unofficial-brotli.
+unofficial-brotli_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/unofficial-brotli
 
 //The directory containing a CMake configuration file for utf8proc.
 utf8proc_DIR:PATH=C:/tools/vcpkg/installed/x64-windows/share/utf8proc
@@ -458,6 +464,8 @@ FIND_PACKAGE_MESSAGE_DETAILS_OpenSSL:INTERNAL=[optimized;C:/tools/vcpkg/installe
 FIND_PACKAGE_MESSAGE_DETAILS_Threads:INTERNAL=[TRUE][v()]
 //Details about finding ZLIB
 FIND_PACKAGE_MESSAGE_DETAILS_ZLIB:INTERNAL=[optimized;C:/tools/vcpkg/installed/x64-windows/lib/libz.lib;debug;C:/tools/vcpkg/installed/x64-windows/debug/lib/libzd.lib][C:/tools/vcpkg/installed/x64-windows/include][ ][v1.4(1)]
+//Details about finding httplib
+FIND_PACKAGE_MESSAGE_DETAILS_httplib:INTERNAL=[C:/tools/vcpkg/installed/x64-windows/include/httplib.h]
 //Details about finding nlohmann_json
 FIND_PACKAGE_MESSAGE_DETAILS_nlohmann_json:INTERNAL=[C:/tools/vcpkg/installed/x64-windows/share/nlohmann_json/nlohmann_jsonConfig.cmake][v3.12.0()]
 //STRINGS property for variable: MONGOC_DEFAULT_IMPORTED_LIBRARY_TYPE

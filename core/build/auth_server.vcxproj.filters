@@ -43,6 +43,12 @@
     <ClCompile Include="D:\group_project\second\core\src\metadata.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\group_project\second\core\src\auth_utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\group_project\second\core\src\admin_clients.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="D:\group_project\second\core\CMakeLists.txt" />

@@ -12,6 +12,7 @@ find_package(CURL REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
 find_package(jwt-cpp CONFIG REQUIRED)
+find_package(httplib CONFIG REQUIRED)
 
 add_executable(auth_server
 main.cpp
@@ -28,6 +29,8 @@ src/get_tokens.cpp
 src/device_flow_service.cpp
 src/auth_code_flow.cpp
 src/metadata.cpp
+src/auth_utils.cpp
+src/admin_clients.cpp
 )
 
 target_compile_definitions(auth_server PRIVATE NOMINMAX)

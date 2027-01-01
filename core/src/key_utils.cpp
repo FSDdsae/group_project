@@ -71,3 +71,47 @@ std::string generate_kid() {
     RAND_bytes(buf, sizeof(buf));
     return base64url_encode(buf, sizeof(buf)); // 22 symbols
 }
+
+// JWK
+
+static std::string bn_to_base64url(const BIGNUM* bn) {
+    int len = BN_num_bytes(bn);
+    std::vector<unsigned char> buf(len);
+    BN_bn2bin(bn, buf.data());
+    return base64url_encode(buf.data(), buf.size());
+}
+
+bool public_pem_to_jwk_n_e(const std::string& pem, std::string& n_b64u, std::string& e_b64u)
+{
+    BIO* bio = BIO_new_mem_buf(pem.data(), static_cast<int>(pem.size()));
+    if (!bio) return false;
+
+    EVP_PKEY* pkey = PEM_read_bio_PUBKEY(bio, nullptr, nullptr, nullptr);
+    BIO_free(bio);
+    if (!pkey) return false;
+
+    if (EVP_PKEY_base_id(pkey) != EVP_PKEY_RSA) {
+        EVP_PKEY_free(pkey);
+        return false;
+    }
+
+    const RSA* rsa = EVP_PKEY_get0_RSA(pkey);
+    if (!rsa) {
+        EVP_PKEY_free(pkey);
+        return false;
+    }
+
+    const BIGNUM* n = nullptr;
+    const BIGNUM* e = nullptr;
+    RSA_get0_key(rsa, &n, &e, nullptr);
+    if (!n || !e) {
+        EVP_PKEY_free(pkey);
+        return false;
+    }
+
+    n_b64u = bn_to_base64url(n);
+    e_b64u = bn_to_base64url(e);
+
+    EVP_PKEY_free(pkey);
+    return true;
+}
