@@ -31,6 +31,7 @@ src/auth_code_flow.cpp
 src/metadata.cpp
 src/auth_utils.cpp
 src/endpoint_handlers.cpp
+src/timezone.cpp
 )
 
 target_compile_definitions(auth_server PRIVATE NOMINMAX)

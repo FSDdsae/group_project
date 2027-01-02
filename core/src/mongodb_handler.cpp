@@ -187,6 +187,70 @@ std::vector<Client> MongoDBHandler::GetAllClients() {
     return clients;
 }
 
+// update client
+
+bool MongoDBHandler::UpdateClientInDB(const std::string& client_id, const nlohmann::json& patch, std::chrono::system_clock::time_point updated_at) {
+    auto coll = db["clients"];
+    auto set_doc = bsoncxx::builder::basic::document{};
+
+    if (patch.contains("client_name"))
+        set_doc.append(kvp("client_name", patch["client_name"].get<std::string>()));
+
+    if (patch.contains("description")) {
+        if (patch["description"].is_null())
+            set_doc.append(kvp("description", bsoncxx::types::b_null{}));
+        else
+            set_doc.append(kvp("description", patch["description"].get<std::string>()));
+    }
+
+    if (patch.contains("redirect_uris")) {
+        bsoncxx::builder::basic::array arr;
+        for (const auto& u : patch["redirect_uris"]) arr.append(u.get<std::string>());
+        set_doc.append(kvp("redirect_uris", arr.extract()));
+    }
+
+    if (patch.contains("grant_types")) {
+        bsoncxx::builder::basic::array arr;
+        for (const auto& g : patch["grant_types"]) arr.append(g.get<std::string>());
+        set_doc.append(kvp("grant_types", arr.extract()));
+    }
+
+    if (patch.contains("allowed_scopes")) {
+        bsoncxx::builder::basic::array arr;
+        for (const auto& s : patch["allowed_scopes"]) arr.append(s.get<std::string>());
+        set_doc.append(kvp("allowed_scopes", arr.extract()));
+    }
+
+    if (patch.contains("active"))
+        set_doc.append(kvp("active", patch["active"].get<bool>()));
+
+    set_doc.append(kvp("updated_at", to_bdate(updated_at)));
+
+    auto res = coll.update_one(
+        make_document(kvp("client_id", client_id)),
+        make_document(kvp("$set", set_doc.extract().view()))
+    );
+    return res && res->matched_count() > 0;
+}
+
+// ! update_client
+
+// update_client_secret
+
+bool MongoDBHandler::UpdateClientSecret(const std::string& client_id, const std::string& client_secret_hash, std::chrono::system_clock::time_point updated_at) {
+    auto coll = db["clients"];
+    auto res = coll.update_one(
+        make_document(kvp("client_id", client_id)),
+        make_document(kvp("$set", make_document(
+            kvp("client_secret_hash", client_secret_hash),
+            kvp("updated_at", to_bdate(updated_at))
+        )))
+    );
+    return res && res->matched_count() > 0;
+}
+
+// !update_client_secret
+
 // ! clients
 
 // users

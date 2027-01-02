@@ -30,56 +30,126 @@ int main() {
 
     // mongoDB.AddUserToDB(user);
 
-    auto a = getTokens("asd", "dsa", AUTH_ISSUER, std::vector<std::string>{"admin:read:write"}, mongoDB);
+    auto a = getTokens("asd", "dsa", AUTH_ISSUER, std::vector<std::string>{"core:read:write"}, mongoDB);
 
     std::cout << a["access_token"] << '\n';
 
     httplib::Server srv;
 
-    // /.well-known/oauth-authorization-server
+    // server
+    {
+        using namespace endpoint_handlers;
 
-    srv.Get("/.well-known/oauth-authorization-server", endpoint_handlers::get_well_known);
+        // /.well-known/oauth-authorization-server
 
-    // !/.well-known/oauth-authorization-server
+        srv.Get("/.well-known/oauth-authorization-server", get_well_known);
 
-    // /oauth2/jwks
+        // !/.well-known/oauth-authorization-server
 
-    srv.Get("/oauth2/jwks", [&](const httplib::Request& req, httplib::Response& res) {
-        endpoint_handlers::get_oauth2_jwks(req, res, mongoDB);
-    });
+        // /oauth2/jwks
 
-    srv.Options("/oauth2/jwks", endpoint_handlers::options_oauth2_jwks);
+        srv.Get("/oauth2/jwks", [&](const httplib::Request& req, httplib::Response& res) {
+            get_oauth2_jwks(req, res, mongoDB);
+        });
 
-    // for POST/PUT/DELETE/PATCH:
-    srv.Post("/oauth2/jwks", endpoint_handlers::post_oauth2_jwks);
-    srv.Put("/oauth2/jwks", endpoint_handlers::put_oauth2_jwks);
-    srv.Delete("/oauth2/jwks", endpoint_handlers::delete_oauth2_jwks);
+        srv.Options("/oauth2/jwks", options_oauth2_jwks);
 
-    // !/oauth2/jwks
+        // for POST/PUT/DELETE/PATCH:
+        srv.Post("/oauth2/jwks", post_oauth2_jwks);
+        srv.Put("/oauth2/jwks", put_oauth2_jwks);
+        srv.Delete("/oauth2/jwks", delete_oauth2_jwks);
 
-    // /admin/clients
+        // !/oauth2/jwks
 
-    srv.Get(R"(/admin/clients/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
-        endpoint_handlers::get_admin_clients_client_id(req, res, mongoDB);
-    });
+        // /admin/clients
 
-    srv.Post(R"(/admin/clients/([A-Za-z0-9_-]+))", endpoint_handlers::method_not_allowed_get);
-    srv.Put(R"(/admin/clients/([A-Za-z0-9_-]+))", endpoint_handlers::method_not_allowed_get);
-    srv.Delete(R"(/admin/clients/([A-Za-z0-9_-]+))", endpoint_handlers::method_not_allowed_get);
-    srv.Options(R"(/admin/clients/([A-Za-z0-9_-]+))", endpoint_handlers::method_not_allowed_get);
+        // POST /admin/clients
 
-    srv.Post("/admin/clients", [&](const httplib::Request& req, httplib::Response& res) {
-        endpoint_handlers::post_admin_clients(req, res, mongoDB);
-    });
+        srv.Post("/admin/clients", [&](const httplib::Request& req, httplib::Response& res) {
+            post_admin_clients(req, res, mongoDB);
+        });
 
-    srv.Get("/admin/clients", [&](const httplib::Request& req, httplib::Response& res) {
-        endpoint_handlers::get_admin_clients(req, res, mongoDB);
-    });
-    srv.Put("/admin/clients", endpoint_handlers::method_not_allowed);
-    srv.Delete("/admin/clients", endpoint_handlers::method_not_allowed);
-    srv.Options("/admin/clients", endpoint_handlers::method_not_allowed);
+        // ! POST /admin/clients
 
-    // !/admin/clients
+        // GET /admin/clients
+
+        srv.Get("/admin/clients", [&](const httplib::Request& req, httplib::Response& res) {
+            get_admin_clients(req, res, mongoDB);
+        });
+
+        srv.Put("/admin/clients", method_not_allowed_admin_clients);
+        srv.Delete("/admin/clients", method_not_allowed_admin_clients);
+        srv.Options("/admin/clients", method_not_allowed_admin_clients);
+
+        // ! GET /admin/clients 
+
+        // !/admin/clients
+
+        // /admin/clients/{client_id}
+
+        // PATCH /admin/clients/{client_id}
+
+        srv.Patch(R"(/admin/clients/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
+            patch_admin_clients_client_id(req, res, mongoDB);
+        });
+
+        srv.Post(R"(/admin/clients/([A-Za-z0-9_-]+))", method_not_allowed_admin_clients_client_id);
+        srv.Put(R"(/admin/clients/([A-Za-z0-9_-]+))", method_not_allowed_admin_clients_client_id);
+        srv.Delete(R"(/admin/clients/([A-Za-z0-9_-]+))", method_not_allowed_admin_clients_client_id);
+        srv.Options(R"(/admin/clients/([A-Za-z0-9_-]+))", method_not_allowed_admin_clients_client_id);
+
+        // ! PATCH /admin/clients/{client_id}
+
+        // GET /admin/clients/{client_id}
+
+        srv.Get(R"(/admin/clients/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
+            get_admin_clients_client_id(req, res, mongoDB);
+        });
+
+        // ! GET /admin/clients/{client_id}
+
+        // ! /admin/clients/{client_id}
+
+        // /admin/clients/{client_id}/client-secret
+
+        // POST /admin/clients/{client_id}/client-secret
+
+        srv.Post(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", [&](const httplib::Request& req, httplib::Response& res) {
+            post_admin_clients_client_id_client_secret(req, res, mongoDB);
+        });
+
+        srv.Get(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", method_not_allowed_admin_clients_client_id_client_secret);
+        srv.Put(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", method_not_allowed_admin_clients_client_id_client_secret);
+        srv.Delete(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", method_not_allowed_admin_clients_client_id_client_secret);
+        srv.Patch(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", method_not_allowed_admin_clients_client_id_client_secret);
+        srv.Options(R"(/admin/clients/([A-Za-z0-9_-]+)/client-secret)", method_not_allowed_admin_clients_client_id_client_secret);
+
+        // ! POST /admin/clients/{client_id}/client-secret
+
+        // ! /admin/clients/{client_id}/client-secret
+
+        // /users/me
+
+        // GET /users/me
+
+        srv.Get("/users/me", [&](const httplib::Request& req, httplib::Response& res) {
+            get_users_me(req, res, mongoDB);
+        });
+        srv.Post("/users/me", method_not_allowed_users_me);
+        srv.Put("/users/me", method_not_allowed_users_me);
+        srv.Delete("/users/me", method_not_allowed_users_me);
+        srv.Patch("/users/me", method_not_allowed_users_me);
+        srv.Options("/users/me", method_not_allowed_users_me);
+
+        // ! GET /users/me
+
+        // ! /users/me
+
+        
+
+        
+
+    } // !server
 
     srv.listen("0.0.0.0", 8081);
 

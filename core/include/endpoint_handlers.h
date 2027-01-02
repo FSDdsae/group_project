@@ -34,15 +34,27 @@ void bad_request(httplib::Response& res, const std::string& msg);
 
 bool validateCreateClientBody(const nlohmann::json& j, Client& out, std::string& err);
 
-void method_not_allowed(const httplib::Request&, httplib::Response& res);
+void method_not_allowed_admin_clients(const httplib::Request&, httplib::Response& res);
 
-void method_not_allowed_get(const httplib::Request&, httplib::Response& res);
+void method_not_allowed_admin_clients_client_id_client_secret(const httplib::Request&, httplib::Response& res);
+
+void method_not_allowed_admin_clients_client_id(const httplib::Request&, httplib::Response& res);
+
+void method_not_allowed_users_me(const httplib::Request&, httplib::Response& res);
 
 void post_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
+
+void post_admin_clients_client_id_client_secret(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void get_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void get_admin_clients_client_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
+
+void get_users_me(const httplib::Request& req,  httplib::Response& res, MongoDBHandler& db);
+
+void patch_admin_clients_client_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
+
+
 
 // ! /admin/clients
 

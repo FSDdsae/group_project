@@ -6,6 +6,7 @@
 #include "client_session.h"
 #include "user.h"
 #include "key.h"
+#include <nlohmann/json.hpp>
 #include <mongocxx/client.hpp>
 #include <mongocxx/database.hpp>
 #include <mongocxx/uri.hpp>
@@ -18,18 +19,33 @@ class MongoDBHandler {
     mongocxx::database db;
     public:
     MongoDBHandler(std::string mongoDBUri, std::string databaseName);
+
+    // clients
     bool AddClientToDB(const Client &client);
-    bool AddUserToDB (const User &user);
+    std::vector<Client> GetAllClients();
     std::unique_ptr<Client> FindClientById(std::string client_id);
+    bool UpdateClientInDB(const std::string& client_id, const nlohmann::json& patch, std::chrono::system_clock::time_point updated_at);
+    bool UpdateClientSecret(const std::string& client_id, const std::string& client_secret_hash, std::chrono::system_clock::time_point updated_at);
+    // !clients
+
+    // users
+    bool AddUserToDB (const User &user);
     std::unique_ptr<User> FindUserById(std::string user_id);
+    // !users
+
+    // signing_keys
     Key GetActiveSigningKey();
     std::vector<Key> GetAllSigningKeys();
-    mongocxx::uri getMongoDBUri();
-    mongocxx::database getDatabaseName();
-    mongocxx::client getClient();
+    // !signing_keys
+
+    // sessions
     bool AddSession(const ClientSession& session);
-    std::vector<Client> GetAllClients();
     std::optional<ClientSession> FindSessionByTokenHash(const std::string& token_hash);
     bool UpdateSessionToken(const std::string& old_hash, const std::string& new_hash, std::chrono::system_clock::time_point new_expires_at);
     bool DeleteSession(const std::string& token_hash);
+    // !sessions
+
+    mongocxx::uri getMongoDBUri();
+    mongocxx::database getDatabaseName();
+    mongocxx::client getClient();
 };
