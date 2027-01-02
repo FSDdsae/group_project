@@ -246,6 +246,16 @@ void method_not_allowed_users_me(const httplib::Request&, httplib::Response& res
     res.set_header("Allow", "GET");
 }
 
+void method_not_allowed_users_user_id(const httplib::Request&, httplib::Response& res) {
+    res.status = 405;
+    res.set_header("Allow", "GET");
+}
+
+void method_not_allowed_users_me_logout(const httplib::Request&, httplib::Response& res) {
+    res.status = 405;
+    res.set_header("Allow", "POST");
+}
+
 // POST /admin/clients
 
 void post_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db) {
@@ -878,5 +888,110 @@ void get_users_me(const httplib::Request& req, httplib::Response& res, MongoDBHa
 // ! GET /user/me
 
 // ! /users/me
+
+// /users/{user_id}
+
+// GET /users/{user_id}
+
+void get_users_user_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db) {
+    // 1–2. Authorization / Bearer <token>
+    auto auth = req.get_header_value("Authorization");
+    if (auth.empty()) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    if (auth.rfind("Bearer ", 0) != 0) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    std::string token = auth.substr(7);
+
+    // 3–7. iss, aud, scope (core:read:write), sub, пользователь по sub (найден, active)
+    AuthContext ctx;
+    if (!verifyUserToken(token, db, ctx, res)) {
+        return; // verifyUserToken уже выставил 401/403, тело и WWW-Authenticate
+    }
+
+    // 8. user_id из пути
+    std::string user_id = req.matches[1];
+    if (user_id.empty()) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 9. Поиск пользователя по user_id (404, если нет)
+    auto target = db.FindUserById(user_id);
+    if (!target) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 10. Если запрошенный пользователь заблокирован — добавляем " (заблокирован)" к display_name
+    std::string display_name = target->display_name;
+    if (!target->active) {
+        display_name += " (заблокирован)";
+    }
+
+    // 11. 200 OK — JSON с user_id и display_name
+    nlohmann::ordered_json out;
+    out["user_id"] = target->user_id;
+    out["display_name"] = display_name;
+
+    res.status = 200;
+    res.set_content(out.dump(2), "application/json");
+}
+
+// ! GET /users/{user_id}
+
+// ! /users/{user_id}
+
+// /users/logout
+
+// POST /users/logout
+
+void post_users_me_logout(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db)
+{
+    // 1–2. Authorization / Bearer <token>
+    auto auth = req.get_header_value("Authorization");
+    if (auth.empty()) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    if (auth.rfind("Bearer ", 0) != 0) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    std::string token = auth.substr(7);
+
+    // 3–7. iss, aud, scope (core:read:write), sub, пользователь по sub (найден, active)
+    AuthContext ctx;
+    if (!verifyUserToken(token, db, ctx, res)) {
+        return; // verifyUserToken уже выставил 401/403, тело и WWW-Authenticate
+    }
+
+    // 8. Удаляем все сессии пользователя sub
+    long long deleted = db.DeleteSessionsByUserId(ctx.user_id);
+
+    // 9. 200 OK — {"deleted_sessions": <count>}
+    nlohmann::ordered_json out;
+    out["deleted_sessions"] = deleted;
+
+    res.status = 200;
+    res.set_content(out.dump(2), "application/json");
+}
+
+// ! POST /users/logout
+
+// ! /users/logout
 
 } // !endpoint_handler

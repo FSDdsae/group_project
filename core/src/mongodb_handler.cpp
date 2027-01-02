@@ -452,4 +452,10 @@ bool MongoDBHandler::DeleteSession(const std::string& token_hash) {
     return res && res->deleted_count() > 0;
 }
 
+long long MongoDBHandler::DeleteSessionsByUserId(const std::string& user_id) {
+    auto coll = db["sessions"];
+    auto res = coll.delete_many(make_document(kvp("user_id", user_id)));
+    return res ? res->deleted_count() : 0;
+}
+
 // ! sessions

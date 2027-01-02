@@ -22,11 +22,12 @@ int main() {
 
     // user.active = true;
     // user.created_at = std::chrono::system_clock::now();
-    // user.display_name = "asd";
+    // user.updated_at = user.created_at;
+    // user.display_name = "asdd";
     // user.idp = Idp::github;
-    // user.idp_user_id = "dsa";
+    // user.idp_user_id = "dsaa";
     // user.system_role = SystemRole::admin;
-    // user.user_id = "ASFDS";
+    // user.user_id = "ASFDSF";
 
     // mongoDB.AddUserToDB(user);
 
@@ -128,6 +129,23 @@ int main() {
 
         // ! /admin/clients/{client_id}/client-secret
 
+        // /users/me/logout
+
+        // POST /users/me/logout
+
+        srv.Post("/users/me/logout", [&](const httplib::Request& req, httplib::Response& res) {
+            post_users_me_logout(req, res, mongoDB);
+        });
+        srv.Get("/users/me/logout", method_not_allowed_users_me_logout);
+        srv.Put("/users/me/logout", method_not_allowed_users_me_logout);
+        srv.Delete("/users/me/logout", method_not_allowed_users_me_logout);
+        srv.Patch("/users/me/logout", method_not_allowed_users_me_logout);
+        srv.Options("/users/me/logout", method_not_allowed_users_me_logout);
+
+        // ! POST /users/me/logout
+
+        // ! /users/me/logout
+
         // /users/me
 
         // GET /users/me
@@ -144,6 +162,23 @@ int main() {
         // ! GET /users/me
 
         // ! /users/me
+
+        // /users/{user_id}
+
+        // GET /users/{user_id}
+
+        srv.Get(R"(/users/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
+            get_users_user_id(req, res, mongoDB);
+        });
+        srv.Post(R"(/users/([A-Za-z0-9_-]+))", method_not_allowed_users_user_id);
+        srv.Put(R"(/users/([A-Za-z0-9_-]+))", method_not_allowed_users_user_id);
+        srv.Delete(R"(/users/([A-Za-z0-9_-]+))", method_not_allowed_users_user_id);
+        srv.Patch(R"(/users/([A-Za-z0-9_-]+))", method_not_allowed_users_user_id);
+        srv.Options(R"(/users/([A-Za-z0-9_-]+))", method_not_allowed_users_user_id);
+
+        // ! GET /users/{user_id}
+
+        // ! /userd/{user_id}
 
         
 

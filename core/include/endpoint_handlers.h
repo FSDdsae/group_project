@@ -42,15 +42,23 @@ void method_not_allowed_admin_clients_client_id(const httplib::Request&, httplib
 
 void method_not_allowed_users_me(const httplib::Request&, httplib::Response& res);
 
+void method_not_allowed_users_user_id(const httplib::Request&, httplib::Response& res);
+
+void method_not_allowed_users_me_logout(const httplib::Request&, httplib::Response& res);
+
 void post_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void post_admin_clients_client_id_client_secret(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
+
+void post_users_me_logout(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void get_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void get_admin_clients_client_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void get_users_me(const httplib::Request& req,  httplib::Response& res, MongoDBHandler& db);
+
+void get_users_user_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 
 void patch_admin_clients_client_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db);
 

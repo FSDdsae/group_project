@@ -43,6 +43,7 @@ class MongoDBHandler {
     std::optional<ClientSession> FindSessionByTokenHash(const std::string& token_hash);
     bool UpdateSessionToken(const std::string& old_hash, const std::string& new_hash, std::chrono::system_clock::time_point new_expires_at);
     bool DeleteSession(const std::string& token_hash);
+    long long DeleteSessionsByUserId(const std::string& user_id);
     // !sessions
 
     mongocxx::uri getMongoDBUri();
