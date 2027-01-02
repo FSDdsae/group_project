@@ -16,6 +16,28 @@ MongoDBHandler::MongoDBHandler(std::string mongoDBUri, std::string databaseName)
     db = client[databaseName];
 }
 
+void MongoDBHandler::EnsureIndexes() {
+    auto users = db["users"];
+    mongocxx::options::index u_opts;
+    u_opts.unique(true);
+    users.create_index(bsoncxx::builder::basic::make_document(bsoncxx::builder::basic::kvp("idp", 1), bsoncxx::builder::basic::kvp("idp_user_id", 1)), u_opts);
+
+    auto clients = db["clients"];
+    mongocxx::options::index c_opts;
+    c_opts.unique(true);
+    clients.create_index(bsoncxx::builder::basic::make_document(bsoncxx::builder::basic::kvp("client_id", 1)), c_opts);
+
+    auto sessions = db["sessions"];
+    mongocxx::options::index s_opts;
+    s_opts.unique(true);
+    sessions.create_index(bsoncxx::builder::basic::make_document(bsoncxx::builder::basic::kvp("token_hash", 1)), s_opts);
+
+    auto keys = db["signing_keys"];
+    mongocxx::options::index k_opts;
+    k_opts.unique(true);
+    keys.create_index(bsoncxx::builder::basic::make_document(bsoncxx::builder::basic::kvp("kid", 1)), k_opts);
+}
+
 // clients
 
 // add client to DB
@@ -256,6 +278,7 @@ bool MongoDBHandler::UpdateClientSecret(const std::string& client_id, const std:
 // users
 
 // add user to DB
+
 bool MongoDBHandler::AddUserToDB (const User &user) {
     //using bsoncxx::builder::basic::kvp;
     auto coll = db["users"];
@@ -294,7 +317,7 @@ bool MongoDBHandler::AddUserToDB (const User &user) {
     return true;
 }
 
-
+// ! add user to DB
 
 // find user by id
 
@@ -308,6 +331,7 @@ std::unique_ptr<User> MongoDBHandler::FindUserById(std::string user_id) {
 
     user->user_id = std::string(view["user_id"].get_string().value);
     user->display_name = std::string(view["display_name"].get_string().value);
+    user->idp_user_id = std::string(view["idp_user_id"].get_string().value);
     user->idp = parse_idp(std::string(view["idp"].get_string().value));
     user->system_role = parse_system_role(std::string(view["system_role"].get_string().value));
     user->active = view["active"].get_bool().value;
@@ -316,6 +340,78 @@ std::unique_ptr<User> MongoDBHandler::FindUserById(std::string user_id) {
 
     return user;
 }
+
+// ! find user by id
+
+// get all users
+
+std::vector<User> MongoDBHandler::GetAllUsers() {
+    auto coll = db["users"];
+    std::vector<User> users;
+
+    auto cursor = coll.find({});
+    for (const auto& doc : cursor) {
+        User u;
+        u.user_id = std::string(doc["user_id"].get_string().value);
+        u.idp = parse_idp(std::string(doc["idp"].get_string().value));
+        u.idp_user_id = std::string(doc["idp_user_id"].get_string().value);
+        u.display_name = std::string(doc["display_name"].get_string().value);
+        u.system_role = parse_system_role(std::string(doc["system_role"].get_string().value));
+        u.active = doc["active"].get_bool().value;
+        u.created_at = from_bdate(doc["created_at"].get_date());
+        u.updated_at = from_bdate(doc["updated_at"].get_date());
+
+        users.push_back(std::move(u));
+    }
+    return users;
+}
+
+// ! get all users
+
+// find user by idp user id
+
+std::optional<std::string> MongoDBHandler::FindUserIdByIdpUserId(Idp idp, const std::string& idp_user_id) {
+    auto coll = db["users"];
+    auto result = coll.find_one(make_document(
+        kvp("idp", to_string_idp(idp)),
+        kvp("idp_user_id", idp_user_id)
+    ));
+    if (!result) return std::nullopt;
+
+    auto view = result->view();
+    if (!view["user_id"] || view["user_id"].type() != bsoncxx::type::k_string)
+        return std::nullopt;
+
+    return std::string(view["user_id"].get_string().value);
+}
+
+// ! // find user by idp user id
+
+// update user in db
+
+bool MongoDBHandler::UpdateUserInDB(const std::string& user_id, const nlohmann::json& patch, std::chrono::system_clock::time_point updated_at) {
+    auto coll = db["users"];
+    auto set_doc = bsoncxx::builder::basic::document{};
+
+    if (patch.contains("active"))
+        set_doc.append(kvp("active", patch["active"].get<bool>()));
+
+    if (patch.contains("system_role"))
+        set_doc.append(kvp("system_role", patch["system_role"].get<std::string>()));
+
+    if (patch.contains("display_name"))
+        set_doc.append(kvp("display_name", patch["display_name"].get<std::string>()));
+
+    set_doc.append(kvp("updated_at", to_bdate(updated_at)));
+
+    auto res = coll.update_one(
+        make_document(kvp("user_id", user_id)),
+        make_document(kvp("$set", set_doc.extract().view()))
+    );
+    return res && res->matched_count() > 0;
+}
+
+// ! update user in db
 
 // ! users
 

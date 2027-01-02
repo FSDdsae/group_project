@@ -10,6 +10,7 @@
 #include "include/auth_utils.h"
 #include "include/constants.h"
 #include "include/endpoint_handlers.h"
+#include "include/auth_code_flow.h"
 
 
 int main() {
@@ -17,25 +18,37 @@ int main() {
     mongocxx::instance instance;
     // MongoDBHandler mongoDBClients("mongodb://localhost:27017", "main", "clients");
     MongoDBHandler mongoDB("mongodb://localhost:27017", "main");
+    mongoDB.EnsureIndexes();
+
+    // Client cl;
+
+    // cl.response_types = std::vector<ResponseTypes>{ResponseTypes::code};
+    // cl.client_id = "abc";
+    // cl.redirect_uris = std::vector<std::string>{"https://app.com/login/callback"};
+    // cl.allowed_scopes = std::vector<std::string>{"mcp:read:write"};
+    // cl.client_name = "asd";
+    // cl.
+    
 
     // User user;
 
     // user.active = true;
     // user.created_at = std::chrono::system_clock::now();
     // user.updated_at = user.created_at;
-    // user.display_name = "asdd";
-    // user.idp = Idp::github;
-    // user.idp_user_id = "dsaa";
-    // user.system_role = SystemRole::admin;
-    // user.user_id = "ASFDSF";
+    // user.display_name = "kutyhdf";
+    // user.idp = Idp::yandex;
+    // user.idp_user_id = "hfdghgf";
+    // user.system_role = SystemRole::user;
+    // user.user_id = "hgdfhfg";
 
     // mongoDB.AddUserToDB(user);
 
-    auto a = getTokens("asd", "dsa", AUTH_ISSUER, std::vector<std::string>{"core:read:write"}, mongoDB);
+    auto a = getTokens("asd", "dsa", AUTH_ISSUER, std::vector<std::string>{"admin:read:write"}, mongoDB);
 
     std::cout << a["access_token"] << '\n';
 
     httplib::Server srv;
+    AuthCodeFlowService authFlow;
 
     // server
     {
@@ -61,6 +74,64 @@ int main() {
         srv.Delete("/oauth2/jwks", delete_oauth2_jwks);
 
         // !/oauth2/jwks
+
+        // /oauth2/authorize
+
+        // GET /oauth2/authorize
+
+        srv.Get("/oauth2/authorize", [&](const httplib::Request& req, httplib::Response& res) {
+            get_oauth2_authorize(req, res, mongoDB, authFlow);
+        });
+        srv.Post("/oauth2/authorize", method_not_allowed_oauth2_authorize);
+        srv.Put("/oauth2/authorize", method_not_allowed_oauth2_authorize);
+        srv.Delete("/oauth2/authorize", method_not_allowed_oauth2_authorize);
+        srv.Patch("/oauth2/authorize", method_not_allowed_oauth2_authorize);
+        srv.Options("/oauth2/authorize", method_not_allowed_oauth2_authorize);
+
+        // ! GET /oauth2/authorize
+
+        // ! /oauth2/authorize
+
+        // /admin/users/{user_id}
+
+        // PATCH /admin/users/{user_id}
+
+        srv.Patch(R"(/admin/users/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
+            patch_admin_users_user_id(req, res, mongoDB);
+        });
+
+        // ! PATCH /admin/users/{user_id}
+
+        // GET /admin/users/{user_id}
+
+        srv.Get(R"(/admin/users/([A-Za-z0-9_-]+))", [&](const httplib::Request& req, httplib::Response& res) {
+            get_admin_users_user_id(req, res, mongoDB);
+        });
+        srv.Post(R"(/admin/users/([A-Za-z0-9_-]+))", method_not_allowed_admin_users_user_id);
+        srv.Put(R"(/admin/users/([A-Za-z0-9_-]+))", method_not_allowed_admin_users_user_id);
+        srv.Delete(R"(/admin/users/([A-Za-z0-9_-]+))", method_not_allowed_admin_users_user_id);
+        srv.Options(R"(/admin/users/([A-Za-z0-9_-]+))", method_not_allowed_admin_users_user_id);
+
+        // ! GET /admin/users/{user_id}
+
+        // ! /admin/users/{user_id}
+
+        // /admin/users
+
+        // GET /admin/users
+
+        srv.Get("/admin/users", [&](const httplib::Request& req, httplib::Response& res) {
+            get_admin_users(req, res, mongoDB);
+        });
+        srv.Post("/admin/users", method_not_allowed_admin_users);
+        srv.Put("/admin/users", method_not_allowed_admin_users);
+        srv.Delete("/admin/users", method_not_allowed_admin_users);
+        srv.Patch("/admin/users", method_not_allowed_admin_users);
+        srv.Options("/admin/users", method_not_allowed_admin_users);
+
+        // ! GET /admin/users
+
+        // ! /admin/users
 
         // /admin/clients
 

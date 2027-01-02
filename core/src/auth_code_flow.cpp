@@ -80,12 +80,8 @@ static std::string auth_req_key(const std::string& client_id, const std::string&
     return "oauth2_auth_request:" + sha256_hex(client_id + state);
 }
 
-static std::string idp_key(const std::string& idp,
-                           const std::string& idp_client_id,
-                           const std::string& state) {
-    std::string prefix = (idp == "yandex")
-        ? "oauth2_yandex_id_request:"
-        : "oauth2_github_id_request:";
+static std::string idp_key(const std::string& idp, const std::string& idp_client_id, const std::string& state) {
+    std::string prefix = (idp == "yandex") ? "oauth2_yandex_id_request:" : "oauth2_github_id_request:";
     return prefix + sha256_hex(idp_client_id + state);
 }
 
@@ -115,9 +111,7 @@ bool AuthCodeFlowService::del_raw(const std::string& key) {
     return map_.erase(key) > 0;
 }
 
-bool AuthCodeFlowService::saveAuthRequest(const std::string& client_id,
-                                          const std::string& state,
-                                          const AuthRequest& ar) {
+bool AuthCodeFlowService::saveAuthRequest(const std::string& client_id, const std::string& state, const AuthRequest& ar) {
     return set_raw(auth_req_key(client_id, state), to_json_ar(ar).dump());
 }
 
@@ -129,14 +123,11 @@ std::optional<AuthRequest> AuthCodeFlowService::getAuthRequest(
     catch (...) { return std::nullopt; }
 }
 
-bool AuthCodeFlowService::deleteAuthRequest(const std::string& client_id,
-                                            const std::string& state) {
+bool AuthCodeFlowService::deleteAuthRequest(const std::string& client_id, const std::string& state) {
     return del_raw(auth_req_key(client_id, state));
 }
 
-bool AuthCodeFlowService::saveUserAuth(const std::string& idp,
-                                       const std::string& idp_client_id,
-                                       const UserAuth& ua) {
+bool AuthCodeFlowService::saveUserAuth(const std::string& idp, const std::string& idp_client_id, const UserAuth& ua) {
     return set_raw(idp_key(idp, idp_client_id, ua.state), to_json_ua(ua).dump());
 }
 
@@ -150,9 +141,7 @@ std::optional<UserAuth> AuthCodeFlowService::getUserAuth(
     catch (...) { return std::nullopt; }
 }
 
-bool AuthCodeFlowService::deleteUserAuth(const std::string& idp,
-                                         const std::string& idp_client_id,
-                                         const std::string& state) {
+bool AuthCodeFlowService::deleteUserAuth(const std::string& idp, const std::string& idp_client_id, const std::string& state) {
     return del_raw(idp_key(idp, idp_client_id, state));
 }
 
@@ -165,8 +154,7 @@ std::optional<std::string> AuthCodeFlowService::finishAuthorize(
     if (!req) return std::nullopt;
 
     std::string code = generate_random_base64url(32);
-    if (!set_raw(code_key(client_id, code), to_json_ac(ac).dump()))
-        return std::nullopt;
+    if (!set_raw(code_key(client_id, code), to_json_ac(ac).dump())) return std::nullopt;
 
     deleteAuthRequest(client_id, state);
     return code;
@@ -180,7 +168,6 @@ std::optional<AuthCode> AuthCodeFlowService::getAuthCode(
     catch (...) { return std::nullopt; }
 }
 
-bool AuthCodeFlowService::deleteAuthCode(const std::string& client_id,
-                                         const std::string& code) {
+bool AuthCodeFlowService::deleteAuthCode(const std::string& client_id, const std::string& code) {
     return del_raw(code_key(client_id, code));
 }

@@ -19,6 +19,7 @@ class MongoDBHandler {
     mongocxx::database db;
     public:
     MongoDBHandler(std::string mongoDBUri, std::string databaseName);
+    void EnsureIndexes();
 
     // clients
     bool AddClientToDB(const Client &client);
@@ -30,7 +31,10 @@ class MongoDBHandler {
 
     // users
     bool AddUserToDB (const User &user);
+    std::vector<User> GetAllUsers();
     std::unique_ptr<User> FindUserById(std::string user_id);
+    std::optional<std::string> FindUserIdByIdpUserId(Idp idp, const std::string& idp_user_id);
+    bool UpdateUserInDB(const std::string& user_id, const nlohmann::json& patch, std::chrono::system_clock::time_point updated_at);
     // !users
 
     // signing_keys

@@ -256,6 +256,22 @@ void method_not_allowed_users_me_logout(const httplib::Request&, httplib::Respon
     res.set_header("Allow", "POST");
 }
 
+void method_not_allowed_admin_users(const httplib::Request&, httplib::Response& res) {
+    res.status = 405;
+    res.set_header("Allow", "GET");
+}
+
+void method_not_allowed_admin_users_user_id(const httplib::Request&, httplib::Response& res) {
+    res.status = 405;
+    res.set_header("Allow", "GET, PATCH");
+}
+
+void method_not_allowed_oauth2_authorize(const httplib::Request&, httplib::Response& res) {
+    res.status = 405;
+    res.set_header("Allow", "GET");
+    res.set_content("Метод не поддерживается", "text/html");
+}
+
 // POST /admin/clients
 
 void post_admin_clients(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db) {
@@ -830,6 +846,270 @@ void post_admin_clients_client_id_client_secret(const httplib::Request& req, htt
 
 // ! /admin/clients
 
+// /admin/users
+
+// GET /admin/users
+
+void get_admin_users(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db) {
+    // 1–2. Authorization / Bearer <token>
+    auto auth = req.get_header_value("Authorization");
+    if (auth.empty()) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    if (auth.rfind("Bearer ", 0) != 0) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    std::string token = auth.substr(7);
+
+    // 3–7. iss, aud, scope (admin:read:write), sub, пользователь-админ (найден, active, system_role=admin)
+    AuthContext ctx;
+    if (!verifyAdminToken(token, db, ctx, res)) {
+        return; // verifyAdminToken уже выставил 401/403, тело и WWW-Authenticate
+    }
+
+    // 8. Получаем всех пользователей и формируем JSON-массив
+    auto users = db.GetAllUsers();
+
+    nlohmann::ordered_json out = nlohmann::json::array();
+
+    for (const auto& u : users) {
+        nlohmann::ordered_json j;
+        j["user_id"] = u.user_id;
+        j["idp"] = to_string_idp(u.idp);
+        j["idp_user_id"] = u.idp_user_id;
+        j["display_name"] = u.display_name;
+        j["system_role"] = to_string_system_role(u.system_role);
+        j["active"] = u.active;
+        j["created_at"] = to_iso8601(u.created_at);
+        j["updated_at"] = to_iso8601(u.updated_at);
+
+        out.push_back(std::move(j));
+    }
+
+    res.status = 200;
+    res.set_content(out.dump(2), "application/json");
+}
+
+// ! GET /admin/users
+
+// ! /admin/users
+
+// /admin/users/
+
+// /admin/users/{user_id}
+
+void get_admin_users_user_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db)
+{
+    // 1–2. Authorization / Bearer <token>
+    auto auth = req.get_header_value("Authorization");
+    if (auth.empty()) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    if (auth.rfind("Bearer ", 0) != 0) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    std::string token = auth.substr(7);
+
+    // 3–7. iss, aud, scope (admin:read:write), sub, пользователь-админ (найден, active, system_role=admin)
+    AuthContext ctx;
+    if (!verifyAdminToken(token, db, ctx, res)) {
+        return; // verifyAdminToken уже выставил 401/403, тело и WWW-Authenticate
+    }
+
+    // 8. user_id из пути
+    std::string user_id = req.matches[1];
+    if (user_id.empty()) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 9. Поиск в БД
+    auto user = db.FindUserById(user_id);
+    if (!user) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 10. 200 OK — полный набор полей модели пользователя
+    nlohmann::ordered_json out;
+    out["user_id"] = user->user_id;
+    out["idp"] = to_string_idp(user->idp);
+    out["idp_user_id"] = user->idp_user_id;
+    out["display_name"] = user->display_name;
+    out["system_role"] = to_string_system_role(user->system_role);
+    out["active"] = user->active;
+    out["created_at"] = to_iso8601(user->created_at);
+    out["updated_at"] = to_iso8601(user->updated_at);
+
+    res.status = 200;
+    res.set_content(out.dump(2), "application/json");
+}
+
+// ! GET /admin/users/{user_id}
+
+// PATCH /admin/users/{user_id}
+
+static bool is_known_user_patch_field(const std::string& f) {
+    return f == "active" || f == "system_role" || f == "display_name";
+}
+
+void patch_admin_users_user_id(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db)
+{
+    // 1–2. Authorization / Bearer <token>
+    auto auth = req.get_header_value("Authorization");
+    if (auth.empty()) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    if (auth.rfind("Bearer ", 0) != 0) {
+        res.status = 401;
+        res.set_header("WWW-Authenticate", "Bearer");
+        res.set_content(R"({"error_description":"Требуется аутентификация"})", "application/json");
+        return;
+    }
+    std::string token = auth.substr(7);
+
+    // 3–7. iss, aud, scope (admin:read:write), sub, пользователь-админ (найден, active, system_role=admin)
+    AuthContext ctx;
+    if (!verifyAdminToken(token, db, ctx, res)) {
+        return; // verifyAdminToken уже выставил 401/403, тело и WWW-Authenticate
+    }
+
+    // 8. Content-Type
+    auto ct = req.get_header_value("Content-Type");
+    if (ct.find("application/json") == std::string::npos) {
+        res.status = 415;
+        res.set_content(R"({"error_description":"Ожидается application/json"})", "application/json");
+        return;
+    }
+
+    // 9. user_id из пути
+    std::string user_id = req.matches[1];
+    if (user_id.empty()) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 10. Поиск пользователя в БД
+    auto existing = db.FindUserById(user_id);
+    if (!existing) {
+        res.status = 404;
+        res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+        return;
+    }
+
+    // 11. Запрет изменения собственной учётной записи
+    if (user_id == ctx.user_id) {
+        res.status = 403;
+        res.set_content(R"({"error_description":"Нельзя изменять собственную учётную запись"})", "application/json");
+        return;
+    }
+
+    // 12. Парсинг JSON
+    nlohmann::json body;
+    try {
+        body = nlohmann::json::parse(req.body);
+    } catch (...) {
+        bad_request(res, "Некорректный JSON");
+        return;
+    }
+    if (!body.is_object()) {
+        bad_request(res, "Некорректный JSON");
+        return;
+    }
+
+    // 13. Неизвестные/неизменяемые поля
+    for (auto it = body.begin(); it != body.end(); ++it) {
+        const std::string& key = it.key();
+        if (!is_known_user_patch_field(key)) {
+            bad_request(res, "Поле " + key + " не поддерживается");
+            return;
+        }
+    }
+
+    // 14. Тело не должно быть пустым
+    if (body.empty()) {
+        bad_request(res, "Тело запроса не содержит полей для изменения");
+        return;
+    }
+
+    // 15. Валидация каждого присутствующего поля
+    User updated = *existing;
+
+    if (body.contains("active")) {
+        if (!body["active"].is_boolean()) {
+            bad_request(res, "active должен быть true или false");
+            return;
+        }
+        updated.active = body["active"].get<bool>();
+    }
+
+    if (body.contains("system_role")) {
+        if (!body["system_role"].is_string()) {
+            bad_request(res, "system_role должен быть user или admin");
+            return;
+        }
+        std::string role = body["system_role"].get<std::string>();
+        if (role != "user" && role != "admin") {
+            bad_request(res, "system_role должен быть user или admin");
+            return;
+        }
+        updated.system_role = parse_system_role(role);
+    }
+
+    if (body.contains("display_name")) {
+        if (!body["display_name"].is_string()) {
+            bad_request(res, "display_name должен быть строкового типа");
+            return;
+        }
+        updated.display_name = body["display_name"].get<std::string>();
+    }
+
+    // 16. Сохраняем, updated_at = now
+    updated.updated_at = std::chrono::system_clock::now();
+
+    if (!db.UpdateUserInDB(user_id, body, updated.updated_at)) {
+        res.status = 500;
+        res.set_content(R"({"error_description":"Не удалось сохранить пользователя"})", "application/json");
+        return;
+    }
+
+    // 17. 200 OK — полный набор полей модели пользователя с учётом изменений
+    nlohmann::ordered_json out;
+    out["user_id"] = updated.user_id;
+    out["idp"] = to_string_idp(updated.idp);
+    out["idp_user_id"] = updated.idp_user_id;
+    out["display_name"] = updated.display_name;
+    out["system_role"] = to_string_system_role(updated.system_role);
+    out["active"] = updated.active;
+    out["created_at"] = to_iso8601(updated.created_at);
+    out["updated_at"] = to_iso8601(updated.updated_at);
+
+    res.status = 200;
+    res.set_content(out.dump(2), "application/json");
+}
+
+// ! PATCH /admin/users/{user_id}
+
+// ! /admin/users/{user_id}
+
 // /users/me
 
 // GET /user/me
@@ -993,5 +1273,294 @@ void post_users_me_logout(const httplib::Request& req, httplib::Response& res, M
 // ! POST /users/logout
 
 // ! /users/logout
+
+// /oauth2/authorize
+
+static std::string url_encode(const std::string& s) {
+    static const char* hex = "0123456789ABCDEF";
+    std::string out;
+    out.reserve(s.size() * 3);
+    for (unsigned char c : s) {
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') {
+            out.push_back(static_cast<char>(c));
+        } else {
+            out.push_back('%');
+            out.push_back(hex[(c >> 4) & 0xF]);
+            out.push_back(hex[c & 0xF]);
+        }
+    }
+    return out;
+}
+
+// редирект с ошибкой на redirect_uri
+static void redirect_error(httplib::Response& res, const std::string& redirect_uri, const std::string& error, const std::string& state, const std::string& error_description = "")
+{
+    std::string url = redirect_uri;
+    url += (url.find('?') == std::string::npos) ? "?" : "&";
+    url += "error=" + url_encode(error);
+    if (!state.empty()) url += "&state=" + url_encode(state);
+    if (!error_description.empty()) url += "&error_description=" + url_encode(error_description);
+
+    res.status = 302;
+    res.set_header("Location", url);
+}
+
+// проверка дублирования query-параметра (cpp-httplib: req.get_param_value_count)
+static bool has_duplicate_param(const httplib::Request& req, const std::string& name) {
+    return req.get_param_value_count(name) > 1;
+}
+
+// проверка допустимого resource
+static bool is_valid_resource(const std::string& resource) {
+    if (resource == "urn:core:internal") return true;
+
+    auto parsed = ada::parse<ada::url_aggregator>(resource);
+    if (!parsed) return false;
+    if (parsed->get_protocol() != "https:") return false;
+
+    return true;
+}
+
+
+// GET /oauth2/authorize
+
+void get_oauth2_authorize(const httplib::Request& req, httplib::Response& res, MongoDBHandler& db, AuthCodeFlowService& flow)
+{
+    // 1. client_id
+    if (!req.has_param("client_id") || has_duplicate_param(req, "client_id")) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+    std::string client_id = req.get_param_value("client_id");
+    if (client_id.empty()) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+
+    // 2. Определяем тип клиента по client_id (AUT-01.1)
+    auto client = db.FindClientById(client_id);
+    if (!client) {
+        res.status = 400;
+        res.set_content("Клиент не найден", "text/plain");
+        return;
+    }
+
+    // 3. redirect_uri
+    if (!req.has_param("redirect_uri") || has_duplicate_param(req, "redirect_uri")) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+    std::string redirect_uri = req.get_param_value("redirect_uri");
+    if (redirect_uri.empty()) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+    bool redirect_ok = false;
+    for (const auto& u : client->redirect_uris) {
+        if (u == redirect_uri) { redirect_ok = true; break; }
+    }
+    if (!redirect_ok) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+
+    // 4. state (опционально)
+    if (has_duplicate_param(req, "state")) {
+        res.status = 400;
+        res.set_content("Некорректный запрос", "text/plain");
+        return;
+    }
+   
+    std::string state;
+   
+    if (req.has_param("state")) {
+        state = req.get_param_value("state");
+        if (state.empty()) {
+            res.status = 400;
+            res.set_content("Некорректный запрос", "text/plain");
+            return;
+        }
+    }
+
+    // --- дальше ошибки — редиректом на redirect_uri ---
+
+    // 5. response_type
+    if (!req.has_param("response_type") || has_duplicate_param(req, "response_type")) {
+        redirect_error(res, redirect_uri, "invalid_request", state);
+        return;
+    }
+    std::string response_type = req.get_param_value("response_type");
+    if (response_type != "code") {
+        redirect_error(res, redirect_uri, "unsupported_response_type", state);
+        return;
+    }
+    // В response_types клиента должен быть "code"
+    bool has_code = false;
+    for (const auto& rt : client->response_types) {
+        if (rt == ResponseTypes::code) { has_code = true; break; }
+    }
+    if (!has_code) {
+        redirect_error(res, redirect_uri, "unsupported_response_type", state);
+        return;
+    }
+
+    // 6. grant_types клиента: должен быть authorization_code
+    bool has_auth_code = false;
+    for (const auto& g : client->grant_types) {
+        if (g == GrantTypes::authorizationCode) { has_auth_code = true; break; }
+    }
+    if (!has_auth_code) {
+        redirect_error(res, redirect_uri, "unauthorized_client", state);
+        return;
+    }
+
+    // 7. client_type == cimd → token_endpoint_auth_method должен быть none
+    if (client->client_type == ClientType::cimd && client->token_endpoint_auth_method != TokenEndpointAuthMethod::none) {
+        redirect_error(res, redirect_uri, "unauthorized_client", state, "Сервер авторизации поддерживает только публичных cimd-клиентов");
+        return;
+    }
+
+    // 8. code_challenge_method — строго "S256"
+    if (!req.has_param("code_challenge_method") || has_duplicate_param(req, "code_challenge_method")) {
+        redirect_error(res, redirect_uri, "invalid_request", state);
+        return;
+    }
+    std::string code_challenge_method = req.get_param_value("code_challenge_method");
+    if (code_challenge_method != "S256") {
+        redirect_error(res, redirect_uri, "invalid_request", state);
+        return;
+    }
+
+    // 9. code_challenge — обязателен
+    if (!req.has_param("code_challenge") || has_duplicate_param(req, "code_challenge")) {
+        redirect_error(res, redirect_uri, "invalid_request", state);
+        return;
+    }
+    std::string code_challenge = req.get_param_value("code_challenge");
+    if (code_challenge.empty()) {
+        redirect_error(res, redirect_uri, "invalid_request", state);
+        return;
+    }
+
+    // 10. resource
+    if (!req.has_param("resource") || has_duplicate_param(req, "resource")) {
+        redirect_error(res, redirect_uri, "invalid_target", state);
+        return;
+    }
+    std::string resource = req.get_param_value("resource");
+    if (resource.empty() || !is_valid_resource(resource)) {
+        redirect_error(res, redirect_uri, "invalid_target", state);
+        return;
+    }
+
+    // 11. scope (опционально)
+    std::vector<std::string> requested_scopes;
+    if (!req.has_param("scope")) {
+        requested_scopes = {"core:read:write"};
+    } else {
+        if (has_duplicate_param(req, "scope")) {
+            redirect_error(res, redirect_uri, "invalid_request", state);
+            return;
+        }
+        std::string scope_str = req.get_param_value("scope");
+        if (scope_str.empty()) {
+            redirect_error(res, redirect_uri, "invalid_scope", state);
+            return;
+        }
+        // разбиение по пробелу
+        std::istringstream iss(scope_str);
+        std::string s;
+        static const std::unordered_set<std::string> allowed_scopes = {
+            "core:read:write", "mcp:read:write", "admin:read:write"
+        };
+        while (iss >> s) {
+            if (!allowed_scopes.count(s)) {
+                redirect_error(res, redirect_uri, "invalid_scope", state);
+                return;
+            }
+            requested_scopes.push_back(s);
+        }
+        if (requested_scopes.empty()) {
+            redirect_error(res, redirect_uri, "invalid_scope", state);
+            return;
+        }
+    }
+
+    // 12
+    static const std::unordered_set<std::string> server_scopes = {
+        "core:read:write", "mcp:read:write", "admin:read:write"
+    };
+
+    std::vector<std::string> final_scopes;
+    for (const auto& s : requested_scopes) {
+        if (!server_scopes.count(s)) continue;
+        if (client->client_type != ClientType::cimd) {
+            bool allowed = false;
+            for (const auto& cs : client->allowed_scopes)
+                if (cs == s) { allowed = true; break; }
+            if (!allowed) continue;
+        } else {
+            if (!client->allowed_scopes.empty()) {
+                bool allowed = false;
+                for (const auto& cs : client->allowed_scopes)
+                    if (cs == s) { allowed = true; break; }
+                if (!allowed) continue;
+            }
+        }
+        final_scopes.push_back(s);
+    }
+
+    if (final_scopes.empty()) {
+        redirect_error(res, redirect_uri, "invalid_scope", state);
+        return;
+    }
+
+    // 13. idp_hint
+    std::string idp_hint;
+    if (!req.has_param("idp_hint")) {
+        idp_hint = "yandex";
+    } else {
+        if (has_duplicate_param(req, "idp_hint")) {
+            redirect_error(res, redirect_uri, "invalid_request", state);
+            return;
+        }
+        idp_hint = req.get_param_value("idp_hint");
+        if (idp_hint != "yandex" && idp_hint != "github") {
+            redirect_error(res, redirect_uri, "invalid_request", state);
+            return;
+        }
+    }
+
+    // 14. Серверная сессия в Хранилище состояний по ключу oauth2_auth_request:<sha256(client_id + state)>
+    std::string s_hash = sha256_hex(client_id + state);
+
+    AuthRequest ar;
+    ar.client_id = client_id;
+    ar.redirect_uri = redirect_uri;
+    ar.response_type = ResponseTypes::code;
+    ar.code_challenge = code_challenge;
+    ar.code_challenge_method = code_challenge_method;
+    ar.resource = resource;
+    ar.scope = final_scopes; // итоговый выдаваемый scope
+    ar.state = state;
+
+    // если сессия уже есть — продлеваем TTL (перезаписываем с новым TTL 5 мин),
+    // если нет — создаём. В обоих случаях saveAuthRequest перезапишет с TTL 300.
+    flow.saveAuthRequest(client_id, state, ar);
+
+    // 15. Редирект на /oauth2/login/<idp_hint>?s=<sha256(client_id + state)>
+    res.status = 302;
+    res.set_header("Location", "/oauth2/login/" + idp_hint + "?s=" + s_hash);
+}
+
+// ! GET /oauth2/authorize
+
+// ! /oauth2/authorize
 
 } // !endpoint_handler

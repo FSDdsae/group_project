@@ -47,7 +47,7 @@ bsoncxx::types::b_date to_bdate(std::chrono::system_clock::time_point tp) {
 ClientType parse_client_type(const std::string& s) {
     if (s == "confidential") return ClientType::confidential;
     if (s == "public") return ClientType::Public;
-    // return ClientType::Public;
+    return ClientType::cimd;
 }
 
 GrantTypes parse_grant_type(const std::string& s) {
