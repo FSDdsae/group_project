@@ -16,6 +16,8 @@ MongoDBHandler::MongoDBHandler(std::string mongoDBUri, std::string databaseName)
     db = client[databaseName];
 }
 
+// clients
+
 // add client to DB
 bool MongoDBHandler::AddClientToDB (const Client &client) {
     //using bsoncxx::builder::basic::kvp;
@@ -104,45 +106,6 @@ bool MongoDBHandler::AddClientToDB (const Client &client) {
     return true;
 }
 
-// add user to DB
-bool MongoDBHandler::AddUserToDB (const User &user) {
-    //using bsoncxx::builder::basic::kvp;
-    auto coll = db["users"];
-
-    auto builder = bsoncxx::builder::basic::document{};
-
-    // user_id (string)
-    builder.append(kvp("user_id", user.user_id));
-
-    // idp_user_id (string)
-    builder.append(kvp("idp_user_id", user.idp_user_id));
-    
-    // idp (enum)
-    builder.append(kvp("idp", to_string_idp(user.idp)));
-
-    builder.append(kvp("display_name", user.display_name));
-    
-    // system_role (enum)
-    builder.append(kvp("system_role", to_string_system_role(user.system_role)));
-
-    // active (bool)
-    builder.append(kvp("active", user.active));
-
-    // created_at (datetime)
-    builder.append(kvp("created_at", to_bdate(user.created_at)));
-
-    // updated_at (datetime)
-    builder.append(kvp("updated_at", to_bdate(user.updated_at)));
-
-    try {
-        coll.insert_one(builder.extract().view());
-    } catch (const std::exception& e) {
-        return false;
-    }
-
-    return true;
-}
-
 // find client by id
 std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
     auto coll = db["clients"];
@@ -187,6 +150,88 @@ std::unique_ptr<Client> MongoDBHandler::FindClientById(std::string client_id) {
     return client;
 }
 
+// get all clients
+std::vector<Client> MongoDBHandler::GetAllClients() {
+    auto coll = db["clients"];
+    std::vector<Client> clients;
+
+    auto cursor = coll.find({});
+    for (const auto& doc : cursor) {
+        Client c;
+        c.client_id = std::string(doc["client_id"].get_string().value);
+        c.client_name = std::string(doc["client_name"].get_string().value);
+        c.client_type = parse_client_type(std::string(doc["client_type"].get_string().value));
+
+        if (doc["client_secret_hash"] && doc["client_secret_hash"].type() != bsoncxx::type::k_null)
+            c.client_secret_hash = std::string(doc["client_secret_hash"].get_string().value);
+        if (doc["description"] && doc["description"].type() != bsoncxx::type::k_null)
+            c.description = std::string(doc["description"].get_string().value);
+
+        for (const auto& x : doc["redirect_uris"].get_array().value)
+            c.redirect_uris.emplace_back(x.get_string().value);
+        for (const auto& x : doc["grant_types"].get_array().value)
+            c.grant_types.push_back(parse_grant_type(std::string(x.get_string().value)));
+        for (const auto& x : doc["response_types"].get_array().value)
+            c.response_types.push_back(parse_response_type(std::string(x.get_string().value)));
+        for (const auto& x : doc["allowed_scopes"].get_array().value)
+            c.allowed_scopes.emplace_back(x.get_string().value);
+
+        c.token_endpoint_auth_method = parse_auth_method(
+            std::string(doc["token_endpoint_auth_method"].get_string().value));
+        c.active = doc["active"].get_bool().value;
+        c.created_at = from_bdate(doc["created_at"].get_date());
+        c.updated_at = from_bdate(doc["updated_at"].get_date());
+
+        clients.push_back(std::move(c));
+    }
+    return clients;
+}
+
+// ! clients
+
+// users
+
+// add user to DB
+bool MongoDBHandler::AddUserToDB (const User &user) {
+    //using bsoncxx::builder::basic::kvp;
+    auto coll = db["users"];
+
+    auto builder = bsoncxx::builder::basic::document{};
+
+    // user_id (string)
+    builder.append(kvp("user_id", user.user_id));
+
+    // idp_user_id (string)
+    builder.append(kvp("idp_user_id", user.idp_user_id));
+    
+    // idp (enum)
+    builder.append(kvp("idp", to_string_idp(user.idp)));
+
+    builder.append(kvp("display_name", user.display_name));
+    
+    // system_role (enum)
+    builder.append(kvp("system_role", to_string_system_role(user.system_role)));
+
+    // active (bool)
+    builder.append(kvp("active", user.active));
+
+    // created_at (datetime)
+    builder.append(kvp("created_at", to_bdate(user.created_at)));
+
+    // updated_at (datetime)
+    builder.append(kvp("updated_at", to_bdate(user.updated_at)));
+
+    try {
+        coll.insert_one(builder.extract().view());
+    } catch (const std::exception& e) {
+        return false;
+    }
+
+    return true;
+}
+
+
+
 // find user by id
 
 std::unique_ptr<User> MongoDBHandler::FindUserById(std::string user_id) {
@@ -207,6 +252,10 @@ std::unique_ptr<User> MongoDBHandler::FindUserById(std::string user_id) {
 
     return user;
 }
+
+// ! users
+
+// signing_keys
 
 // get key
 Key MongoDBHandler::GetActiveSigningKey() {
@@ -277,6 +326,10 @@ std::vector<Key> MongoDBHandler::GetAllSigningKeys() {
     return keys;
 }
 
+// ! signing_keys
+
+// sessions
+
 bool MongoDBHandler::AddSession(const ClientSession& s) {
     auto coll = db["sessions"];
     auto builder = bsoncxx::builder::basic::document{};
@@ -335,3 +388,4 @@ bool MongoDBHandler::DeleteSession(const std::string& token_hash) {
     return res && res->deleted_count() > 0;
 }
 
+// ! sessions

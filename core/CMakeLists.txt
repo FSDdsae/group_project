@@ -30,7 +30,7 @@ src/device_flow_service.cpp
 src/auth_code_flow.cpp
 src/metadata.cpp
 src/auth_utils.cpp
-src/admin_clients.cpp
+src/endpoint_handlers.cpp
 )
 
 target_compile_definitions(auth_server PRIVATE NOMINMAX)

@@ -40,12 +40,39 @@ bool verifyAdminToken(const std::string& token,
             return false;
         }
 
+        auto iss = decoded.get_issuer();
+        if (iss != AUTH_ISSUER) {
+            send_401(res, R"(Bearer error="invalid_token")");
+            return false;
+        }
+
         auto verifier = jwt::verify<traits>()
             .allow_algorithm(jwt::algorithm::rs256(found->public_key, "", "", ""))
             .with_issuer(AUTH_ISSUER);
         verifier.verify(decoded);
 
+        // --- aud ---
+        std::string aud;
+        if (decoded.has_payload_claim("aud")) {
+            auto aud_j = decoded.get_payload_claim("aud").to_json();
+            if (aud_j.is_string()) {
+                aud = aud_j.get<std::string>();
+            }
+        }
+        if (aud != AUTH_ISSUER) {
+            res.status = 403;
+            res.set_header("WWW-Authenticate",
+                        R"(Bearer error="insufficient_scope", scope="admin:read:write")");
+            res.set_content(R"({"error_description":"Недостаточно прав"})", "application/json");
+            return false;
+        }
+
         out.user_id = decoded.get_subject();
+
+        if (out.user_id.empty()) {
+            send_401(res, R"(Bearer error="invalid_token")");
+            return false;
+        }
 
         if (decoded.has_payload_claim("scope")) {
             auto claim = decoded.get_payload_claim("scope");
@@ -63,13 +90,28 @@ bool verifyAdminToken(const std::string& token,
         }
         if (!has_admin_scope) {
             res.status = 403;
+            res.set_header("WWW-Authenticate", R"(Bearer error="insufficient_scope", scope="admin:read:write")");
             res.set_content(R"({"error_description":"Недостаточно прав"})", "application/json");
             return false;
         }
 
         auto user = db.FindUserById(out.user_id);
-        if (!user || user->system_role != SystemRole::admin) {
+        if (!user) {
+            // запись не найдена
+            res.status = 401;
+            res.set_header("WWW-Authenticate", R"(Bearer error="invalid_token")");
+            res.set_content(R"({"error_description":"Пользователь не найден"})", "application/json");
+            return false;
+        }
+        if (!user->active) {
+            // пользователь заблокирован
             res.status = 403;
+            res.set_content(R"({"error_description":"Пользователь заблокирован"})", "application/json");
+            return false;
+        }
+        if (user->system_role != SystemRole::admin) {
+            res.status = 403;
+            res.set_header("WWW-Authenticate", R"(Bearer error="insufficient_scope", scope="admin:read:write")");
             res.set_content(R"({"error_description":"Недостаточно прав"})", "application/json");
             return false;
         }

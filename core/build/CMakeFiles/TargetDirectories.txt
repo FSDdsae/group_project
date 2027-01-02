@@ -1,3 +1,0 @@
-D:/group_project/second/core/build/CMakeFiles/auth_server.dir
-D:/group_project/second/core/build/CMakeFiles/ALL_BUILD.dir
-D:/group_project/second/core/build/CMakeFiles/ZERO_CHECK.dir

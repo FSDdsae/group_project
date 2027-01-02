@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <optional>
+#include <vector>
 #include "client.h"
 #include "client_session.h"
 #include "user.h"
@@ -27,6 +28,7 @@ class MongoDBHandler {
     mongocxx::database getDatabaseName();
     mongocxx::client getClient();
     bool AddSession(const ClientSession& session);
+    std::vector<Client> GetAllClients();
     std::optional<ClientSession> FindSessionByTokenHash(const std::string& token_hash);
     bool UpdateSessionToken(const std::string& old_hash, const std::string& new_hash, std::chrono::system_clock::time_point new_expires_at);
     bool DeleteSession(const std::string& token_hash);
